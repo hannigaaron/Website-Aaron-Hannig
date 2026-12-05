@@ -11,7 +11,7 @@ new = ('<p class="contact"><b class="tel">+49 1573 9313893</b></p>\n'
        '    <p class="contact more">personalcoach.aaron@gmail.com<span>·</span>Instagram @coach.aaron.hannig</p>')
 card = card.replace(old, new, 1)
 
-# A4 hochkant, zwei Gutscheine untereinander. Die Karte wird als Ganzes verkleinert;
+# A4 hochkant, ein Gutschein mittig. Die Karte wird als Ganzes verkleinert;
 # damit die kleinste Schrift gedruckt nicht unter ca. 6,3 pt faellt, sind die
 # kleinen Schriften hier im Entwurfsmass angehoben.
 extra = """
@@ -19,8 +19,7 @@ extra = """
 html,body{background:#fff}
 .sheet{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;margin:0 auto}
 .slot{position:absolute;left:12mm;width:186mm;height:131.5mm;overflow:visible}
-.slot.a{top:11mm}
-.slot.b{top:154.5mm}
+.slot.a{top:82.75mm}
 .slot .card{margin:0;transform:scale(.62626);transform-origin:0 0;position:absolute;left:0;top:0}
 /* Schnittmarken: kurze Ecken ausserhalb der Karte */
 .mk{position:absolute;background:#8b8b8b}
@@ -62,9 +61,7 @@ html = f"""<!DOCTYPE html>
 <body>
 <div class="sheet">
 <div class="slot a">{card}</div>
-<div class="slot b">{card}</div>
-{marks(11)}
-{marks(154.5)}
+{marks(82.75)}
 </div>
 </body>
 </html>
