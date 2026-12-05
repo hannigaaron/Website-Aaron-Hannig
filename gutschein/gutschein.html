@@ -54,7 +54,7 @@ body{
 }
 h1{
   margin-top:2.2mm;font-family:var(--display);font-weight:800;color:var(--ink);
-  font-size:66pt;line-height:.92;letter-spacing:-.035em
+  font-size:47pt;line-height:.98;letter-spacing:-.035em;white-space:nowrap
 }
 .rule{display:block;width:30mm;height:1.5mm;background:var(--blue);margin:5.5mm 0 6.5mm}
 
@@ -63,12 +63,13 @@ h1{
   width:156mm;background:var(--paper-alt);border-left:1.4mm solid var(--blue);
   padding:7mm 7mm 7mm 8mm
 }
-.row{display:grid;grid-template-columns:17mm 1fr;align-items:center;column-gap:6mm}
+.row{display:grid;grid-template-columns:23mm 1fr;align-items:center;column-gap:6mm}
 .row+.row{margin-top:6mm}
 .num{
   font-family:var(--display);font-weight:800;font-size:48pt;line-height:1;
   letter-spacing:-.03em;color:var(--blue-deep);text-align:left
 }
+.num em{font-style:normal;font-size:.5em;letter-spacing:0;margin-left:.6mm}
 .what{
   font-family:var(--display);font-weight:800;color:var(--ink);
   font-size:20pt;line-height:1.08;letter-spacing:-.02em
@@ -94,6 +95,7 @@ h1{
 .redeem b{color:var(--ink);font-weight:600}
 .redeem .how{margin-bottom:2.6mm}
 .redeem .contact{font-size:8.6pt;color:var(--ink)}
+.redeem .contact .tel{font-family:var(--display);font-weight:800;font-size:11pt;letter-spacing:-.01em}
 .redeem .contact span{color:var(--blue-deep);padding:0 1.6mm}
 
 .merry{
@@ -119,16 +121,16 @@ h1{
     <img class="logo" src="../logo.png" alt="Personal Coach Aaron" />
 
     <p class="kicker">Ein Geschenk zu Weihnachten</p>
-    <h1>Gutschein</h1>
+    <h1>Dein Gutschein für</h1>
     <span class="rule"></span>
 
     <div class="gift">
       <div class="row">
-        <span class="num">3</span>
+        <span class="num">3<em>x</em></span>
         <p class="what">Personal Training Einheiten<small>Gemeinsam mit mir, persönlich auf dich abgestimmt.</small></p>
       </div>
       <div class="row">
-        <span class="num">1</span>
+        <span class="num">1<em>x</em></span>
         <p class="what">individueller Trainingsplan<small>Nur für dich gebaut, nicht von der Stange.</small></p>
       </div>
     </div>
@@ -141,7 +143,7 @@ h1{
 
   <div class="redeem">
     <p class="how"><b>So löst du ihn ein:</b> Schick mir einfach eine Nachricht, dann finden wir gemeinsam Termine.</p>
-    <p class="contact">personalcoach.aaron@gmail.com<span>·</span>Instagram @coach.aaron.hannig<span>·</span>personalcoachaaron.de</p>
+    <p class="contact"><b class="tel">+49 1573 9313893</b><span>·</span>personalcoach.aaron@gmail.com<span>·</span>Instagram @coach.aaron.hannig</p>
   </div>
 
 </section>
