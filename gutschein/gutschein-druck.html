@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>Gutschein zum Ausschneiden — Personal Coach Aaron</title>
+<link rel="stylesheet" href="../fonts/fonts.css" />
+<style>
+/* ==========================================================================
+   Weihnachtsgutschein — eine Seite A4 quer.
+   Farben, Schriften und Formensprache unveraendert aus styles.css:
+   Logo-Blau, harte Kanten, schraege Foto-Kante wie im Hero der Website.
+   ========================================================================== */
+:root{
+  --paper:#ffffff;
+  --paper-alt:#f1f8fb;
+  --ink:#2e2e2e;
+  --ink-mid:#585858;
+  --ink-soft:#8b8b8b;
+  --blue:#93ddf4;
+  --blue-deep:#10708d;
+  --line:rgba(46,46,46,.38);
+  --display:"Archivo","Instrument Sans",system-ui,sans-serif;
+  --sans:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#e9eef1}
+body{
+  font-family:var(--sans);color:var(--ink-mid);font-size:10.5pt;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+@page{size:297mm 210mm;margin:0}
+
+.card{position:relative;width:297mm;height:210mm;overflow:hidden;background:var(--paper);margin:0 auto}
+@media print{html,body{background:#fff}.card{margin:0}}
+
+/* ---------- Foto rechts: randlos, linke Kante schraeg ---------- */
+.photo{position:absolute;top:0;right:0;bottom:0;width:112mm}
+.photo-shape{
+  position:absolute;inset:0 0 0 -9mm;background:var(--blue);
+  clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)
+}
+.photo img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 30%;
+  clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)
+}
+
+/* ---------- Text links ---------- */
+.main{position:absolute;left:0;top:0;bottom:0;width:190mm;padding:13mm 0 0 17mm}
+.logo{display:block;height:21mm;width:auto}
+
+.kicker{
+  margin-top:10mm;font-family:var(--display);font-weight:700;font-size:8.4pt;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--blue-deep)
+}
+h1{
+  margin-top:2.2mm;font-family:var(--display);font-weight:800;color:var(--ink);
+  font-size:47pt;line-height:.98;letter-spacing:-.035em;white-space:nowrap
+}
+.rule{display:block;width:30mm;height:1.5mm;background:var(--blue);margin:5.5mm 0 6.5mm}
+
+/* ---------- Was drin ist ---------- */
+.gift{
+  width:156mm;background:var(--paper-alt);border-left:1.4mm solid var(--blue);
+  padding:7mm 7mm 7mm 8mm
+}
+.row{display:grid;grid-template-columns:23mm 1fr;align-items:center;column-gap:6mm}
+.row+.row{margin-top:6mm}
+.num{
+  font-family:var(--display);font-weight:800;font-size:48pt;line-height:1;
+  letter-spacing:-.03em;color:var(--blue-deep);text-align:left
+}
+.num em{font-style:normal;font-size:.5em;letter-spacing:0;margin-left:.6mm}
+.what{
+  font-family:var(--display);font-weight:800;color:var(--ink);
+  font-size:20pt;line-height:1.08;letter-spacing:-.02em
+}
+.what small{
+  display:block;margin-top:.9mm;font-family:var(--sans);font-weight:400;
+  font-size:10pt;letter-spacing:0;color:var(--ink-mid);line-height:1.35
+}
+
+/* ---------- Fuer / Von ---------- */
+.names{display:flex;gap:10mm;margin-top:10mm;width:156mm}
+.field{flex:1}
+.field span{
+  display:block;font-family:var(--display);font-weight:700;font-size:7.4pt;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)
+}
+.field i{display:block;height:8.5mm;border-bottom:.35mm solid var(--line)}
+
+/* ---------- Einloesen ---------- */
+.redeem{
+  position:absolute;left:17mm;bottom:12mm;width:160mm;font-size:9.4pt;line-height:1.45
+}
+.redeem b{color:var(--ink);font-weight:600}
+.redeem .how{margin-bottom:2.6mm}
+.redeem .contact{font-size:8.6pt;color:var(--ink)}
+.redeem .contact .tel{font-family:var(--display);font-weight:800;font-size:11pt;letter-spacing:-.01em}
+.redeem .contact span{color:var(--blue-deep);padding:0 1.6mm}
+
+.merry{
+  position:absolute;left:116mm;top:18mm;z-index:2;
+  font-family:var(--display);font-weight:800;font-size:9.5pt;letter-spacing:.14em;
+  text-transform:uppercase;color:#fff;
+  background:var(--blue-deep);padding:2.6mm 4.4mm;
+  clip-path:polygon(0 0,calc(100% - 2.4mm) 0,100% 2.4mm,100% 100%,0 100%)
+}
+
+@page{size:210mm 297mm;margin:0}
+html,body{background:#fff}
+.sheet{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;margin:0 auto}
+.slot{position:absolute;left:12mm;width:186mm;height:131.5mm;overflow:visible}
+.slot.a{top:11mm}
+.slot.b{top:154.5mm}
+.slot .card{margin:0;transform:scale(.62626);transform-origin:0 0;position:absolute;left:0;top:0}
+/* Schnittmarken: kurze Ecken ausserhalb der Karte */
+.mk{position:absolute;background:#8b8b8b}
+.mk.h{height:.25mm;width:3.5mm}
+.mk.v{width:.25mm;height:3.5mm}
+.kicker{font-size:10.4pt}
+.field span{font-size:9.6pt}
+.what small{font-size:12pt}
+.redeem{font-size:12pt;bottom:11mm}
+.redeem .contact{font-size:11.4pt}
+.redeem .contact .tel{font-size:14.5pt}
+.redeem .contact.more{margin-top:1mm}
+.redeem .how{margin-bottom:2.2mm}
+.merry{font-size:11.6pt}
+@media print{.sheet{margin:0}}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="slot a"><section class="card">
+
+  <div class="photo" aria-hidden="true">
+    <span class="photo-shape"></span>
+    <img src="../img/aaron-gym.jpg" alt="" />
+  </div>
+  <span class="merry">Frohe Weihnachten</span>
+
+  <div class="main">
+    <img class="logo" src="../logo.png" alt="Personal Coach Aaron" />
+
+    <p class="kicker">Ein Geschenk zu Weihnachten</p>
+    <h1>Dein Gutschein für</h1>
+    <span class="rule"></span>
+
+    <div class="gift">
+      <div class="row">
+        <span class="num">3<em>x</em></span>
+        <p class="what">Personal Training Einheiten<small>Gemeinsam mit mir, persönlich auf dich abgestimmt.</small></p>
+      </div>
+      <div class="row">
+        <span class="num">1<em>x</em></span>
+        <p class="what">individueller Trainingsplan<small>Nur für dich gebaut, nicht von der Stange.</small></p>
+      </div>
+    </div>
+
+    <div class="names">
+      <div class="field"><span>Für</span><i></i></div>
+      <div class="field"><span>Von</span><i></i></div>
+    </div>
+  </div>
+
+  <div class="redeem">
+    <p class="how"><b>So löst du ihn ein:</b> Schick mir einfach eine Nachricht, dann finden wir gemeinsam Termine.</p>
+    <p class="contact"><b class="tel">+49 1573 9313893</b></p>
+    <p class="contact more">personalcoach.aaron@gmail.com<span>·</span>Instagram @coach.aaron.hannig</p>
+  </div>
+
+</section></div>
+<div class="slot b"><section class="card">
+
+  <div class="photo" aria-hidden="true">
+    <span class="photo-shape"></span>
+    <img src="../img/aaron-gym.jpg" alt="" />
+  </div>
+  <span class="merry">Frohe Weihnachten</span>
+
+  <div class="main">
+    <img class="logo" src="../logo.png" alt="Personal Coach Aaron" />
+
+    <p class="kicker">Ein Geschenk zu Weihnachten</p>
+    <h1>Dein Gutschein für</h1>
+    <span class="rule"></span>
+
+    <div class="gift">
+      <div class="row">
+        <span class="num">3<em>x</em></span>
+        <p class="what">Personal Training Einheiten<small>Gemeinsam mit mir, persönlich auf dich abgestimmt.</small></p>
+      </div>
+      <div class="row">
+        <span class="num">1<em>x</em></span>
+        <p class="what">individueller Trainingsplan<small>Nur für dich gebaut, nicht von der Stange.</small></p>
+      </div>
+    </div>
+
+    <div class="names">
+      <div class="field"><span>Für</span><i></i></div>
+      <div class="field"><span>Von</span><i></i></div>
+    </div>
+  </div>
+
+  <div class="redeem">
+    <p class="how"><b>So löst du ihn ein:</b> Schick mir einfach eine Nachricht, dann finden wir gemeinsam Termine.</p>
+    <p class="contact"><b class="tel">+49 1573 9313893</b></p>
+    <p class="contact more">personalcoach.aaron@gmail.com<span>·</span>Instagram @coach.aaron.hannig</p>
+  </div>
+
+</section></div>
+<i class="mk h" style="left:7.0mm;top:11mm"></i>
+<i class="mk v" style="left:12mm;top:6.0mm"></i>
+<i class="mk h" style="left:199.5mm;top:11mm"></i>
+<i class="mk v" style="left:198mm;top:6.0mm"></i>
+<i class="mk h" style="left:7.0mm;top:142.5mm"></i>
+<i class="mk v" style="left:12mm;top:144.0mm"></i>
+<i class="mk h" style="left:199.5mm;top:142.5mm"></i>
+<i class="mk v" style="left:198mm;top:144.0mm"></i>
+<i class="mk h" style="left:7.0mm;top:154.5mm"></i>
+<i class="mk v" style="left:12mm;top:149.5mm"></i>
+<i class="mk h" style="left:199.5mm;top:154.5mm"></i>
+<i class="mk v" style="left:198mm;top:149.5mm"></i>
+<i class="mk h" style="left:7.0mm;top:286.0mm"></i>
+<i class="mk v" style="left:12mm;top:287.5mm"></i>
+<i class="mk h" style="left:199.5mm;top:286.0mm"></i>
+<i class="mk v" style="left:198mm;top:287.5mm"></i>
+</div>
+</body>
+</html>
