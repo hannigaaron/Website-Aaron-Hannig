@@ -177,7 +177,12 @@ Unter `guides/` liegen drei Guides (A4, PDF): `wenn-es-laenger-dauert`,
   immer der Hinweis auf ärztliche Beratung. Das Wort „Training“ bleibt tabu.
 - Nährwerte in den Rezepten werden aus der Tabelle `N` in `bauen.py` berechnet
   und als „ca.“ ausgewiesen; neue Zutaten dort eintragen.
-- Kein Anschrift-Block, keine Fußzeile; Kontakt über Telefon, E-Mail, Instagram.
+- Die Guides gehen an Menschen, die **schon im Coaching** sind: keine Kontaktblöcke,
+  keine Aufrufe („Schreib mir“, „Buch dein Erstgespräch“) am Ende. Keine Anschrift,
+  keine Fußzeile.
+- Nie Sätze, die den gemeinsam gebauten Plan schlecht aussehen lassen
+  („Der Plan hatte keine Antwort“). Rückschritte sind kein Planfehler und kein
+  Kundenfehler, sondern ein Hinweis, worauf als Nächstes zu achten ist.
 - `_headers` setzt für `/guides/*` und `/gutschein/*` `noindex`.
 
 ## Prüfwerkzeuge im Repo

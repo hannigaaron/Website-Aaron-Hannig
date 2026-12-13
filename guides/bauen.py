@@ -62,13 +62,6 @@ def steps(items, cols):
 def field(label, tall=False):
     return '<div class="field"><span>%s</span><i class="%s"></i></div>' % (label, "tall" if tall else "")
 
-def kontakt_block(titel, text):
-    return ('<div class="tile deep"><span class="t">%s</span><h3 style="font-size:15pt;margin-bottom:2mm">%s</h3>'
-            '<p style="font-size:9.4pt">%s</p>'
-            '<p style="margin-top:3mm;font-size:12pt"><b style="font-family:var(--display);font-weight:800">%s</b></p>'
-            '<p style="font-size:9pt;margin-top:1mm">%s &nbsp;·&nbsp; Instagram %s</p></div>'
-            % ("Dein nächster Schritt", titel, text, TEL, MAIL, INSTA))
-
 def cover(variant, run, title, sub, facts, by, tag):
     f = "".join('<div><span class="n">%s</span><span class="l">%s</span></div>' % x for x in facts)
     deco = ""
@@ -135,7 +128,7 @@ def guide1():
         '<div class="row"><span class="n">02</span><span class="tx">Wenn die Waage stehen bleibt<br><span class="sd">Erst prüfen, dann ändern</span></span><span class="pg">5</span></div>'
         '<div class="row"><span class="n">03</span><span class="tx">Wenn das Gewicht zurückkommt<br><span class="sd">Einordnen und neu starten</span></span><span class="pg">6</span></div>'
         '<div class="row"><span class="n">04</span><span class="tx">Dein Wochenblatt<br><span class="sd">Zum Ausfüllen, jeden Sonntag</span></span><span class="pg">7</span></div>'
-        '<div class="row"><span class="n">05</span><span class="tx">Und jetzt?<br><span class="sd">Was du in unseren Call mitbringst</span></span><span class="pg">8</span></div>'
+        '<div class="row"><span class="n">05</span><span class="tx">Zum Mitnehmen<br><span class="sd">Dein Rahmen auf einen Blick</span></span><span class="pg">8</span></div>'
         '</div><div class="gap l"></div>' +
         kicker("So nutzt du den Guide") +
         steps([("1", "Rahmen setzen", "Lies Kapitel 1 und leg fest, was in deiner schlechtesten Woche trotzdem stehen bleibt."),
@@ -194,8 +187,8 @@ def guide1():
              "Dich mit deinem letzten Monat vergleichen, nicht mit anderen",
              "Jede geschaffte Etappe bewusst abschließen"]) +
         '</div><div class="gap l"></div>'
-        '<div class="note"><b>Das richtige Tempo fühlt sich fast zu leicht an.</b> Wenn dein Plan nach einem Großprojekt klingt, ist er zu schnell. '
-        'Dann nehmen wir im Call etwas heraus, bis er sich nach Alltag anfühlt.</div>'))
+        '<div class="note"><b>Das richtige Tempo fühlt sich fast zu leicht an.</b> Wenn sich eine Woche nach Großprojekt anfühlt, ist das ein Zeichen, etwas herauszunehmen. '
+        'Das besprechen wir im Call, bis es sich nach Alltag anfühlt.</div>'))
 
     # Seite 5 — Kapitel 2
     P.append(page(R, 5,
@@ -222,7 +215,7 @@ def guide1():
 
     # Seite 6 — Kapitel 3
     P.append(page(R, 6,
-        chap("03", "Kapitel 3", "Wenn das Gewicht zurückkommt", "Ein Rückschritt zeigt dir, wo dein Plan keine Antwort hatte. Mehr nicht.") +
+        chap("03", "Kapitel 3", "Wenn das Gewicht zurückkommt", "Ein Rückschritt zeigt dir, was in dieser Phase zusätzlich Aufmerksamkeit braucht. Mehr nicht.") +
         '<span class="rule"></span>'
         '<h2>Drei Schritte zurück in die Spur</h2><div class="gap s"></div>' +
         steps([("1", "Einordnen", "Was hat sich verändert? Job, Krankheit, Urlaub, Umzug, Familie? Schreib es sachlich auf, ohne Schuldfrage."),
@@ -243,8 +236,8 @@ def guide1():
         '</div><div class="gap l"></div>'
         '<div class="tile deep" style="padding:6mm 7mm">'
         '<span class="t">Ein Satz für den Kopf</span>'
-        '<h3 style="font-size:16pt;line-height:1.15;margin-top:1mm;margin-bottom:2mm">Nicht „Ich habe versagt“, sondern „Mein Plan hatte für diese Woche keine Antwort.“</h3>'
-        '<p style="font-size:9.4pt">Der zweite Satz lässt sich lösen. Genau dafür haben wir unseren wöchentlichen Call.</p></div>'))
+        '<h3 style="font-size:16pt;line-height:1.15;margin-top:1mm;margin-bottom:2mm">Nicht „Ich habe versagt“, sondern „Diese Woche lief anders. Was hilft mir jetzt?“</h3>'
+        '<p style="font-size:9.4pt">Rückschritte gehören zu jedem langen Weg. Sie sind kein Beweis gegen dich und kein Beweis gegen den Weg, sondern ein Hinweis, worauf du als Nächstes achten kannst.</p></div>'))
 
     # Seite 7 — Wochenblatt
     P.append(page(R, 7,
@@ -262,24 +255,26 @@ def guide1():
         '</div><div class="gap"></div>'
         '<p class="small">Du kannst dieses Blatt ausdrucken oder jede Woche abfotografieren und mir schicken. Nach vier Wochen siehst du ein Muster, das keine einzelne Zahl zeigt.</p>'))
 
-    # Seite 8 — Und jetzt
+    # Seite 8 — Zum Mitnehmen
+    def satz(n, t, s):
+        return ('<div class="row"><span class="n">%s</span><span class="tx">%s<br><span class="sd">%s</span></span><span></span></div>' % (n, t, s))
     P.append(page(R, 8,
-        chap("05", "Kapitel 5", "Und jetzt?", "Ein Guide verändert nichts. Die Wochen danach schon.") +
+        chap("05", "Kapitel 5", "Zum Mitnehmen", "Das Wichtigste auf einer Seite.") +
         '<span class="rule"></span>'
-        '<h2>So wird aus dem Guide dein Alltag</h2><div class="gap s"></div>' +
-        steps([("1", "Diese Woche", "Mindeststandard festlegen und die drei Gänge in den Kalender schreiben."),
-               ("2", "Jeden Sonntag", "Wochenblatt ausfüllen und die Gang-Frage ehrlich beantworten."),
-               ("3", "Im Call", "Wochenblatt mitbringen. Wir lesen es gemeinsam und ändern genau eine Sache.")], 3) +
-        '<div class="gap l"></div><h2>Mein persönlicher Rahmen</h2><div class="gap s"></div>'
+        '<h2>Fünf Sätze, die bleiben</h2><div class="gap s"></div><div class="rows">' +
+        satz("1", "Große Ziele brauchen Etappen.", "Jede Etappe bekommt eine Aufgabe, nicht nur eine Zahl.") +
+        satz("2", "Du schaltest mit Absicht.", "Normal-, Stress- und Notfallwoche sind alle Teil des Plans.") +
+        satz("3", "Ein Stillstand ist eine Information.", "Erst prüfen, dann ändern, und immer nur eine Sache.") +
+        satz("4", "Nach einem Rückschritt zählt die nächste Mahlzeit.", "Klein anfangen, ohne Strafprogramm.") +
+        satz("5", "Der Trend zählt, nicht der Tag.", "Wochenschnitt, Hose und Energie erzählen mehr als eine einzelne Zahl.") +
+        '</div><div class="gap l"></div><h2>Mein persönlicher Rahmen</h2><div class="gap s"></div>'
         '<div class="cols3">'
         '<div class="tile"><span class="t">Gang 1 · Normal</span>' + field("Das mache ich", True) + field("Wann", False) + '</div>'
         '<div class="tile"><span class="t">Gang 2 · Stress</span>' + field("Das mache ich", True) + field("Wann", False) + '</div>'
         '<div class="tile"><span class="t">Gang 3 · Notfall</span>' + field("Das mache ich", True) + field("Wann", False) + '</div>'
-        '</div><div class="gap l"></div>' +
-        kontakt_block("Sag mir, wo es hakt.", "Zwischen den Calls erreichst du mich in der App und per WhatsApp. Wenn eine Woche kippt, schreib mir, bevor der Plan kippt.") +
-        '<div class="gap l"></div>'
+        '</div><div class="gap l"></div>'
         '<p class="small soft">' + HINWEIS + '</p>', "back"))
-    return doc("Wenn es länger dauert — Guide", P, big=True, mid=(2,))
+    return doc("Wenn es länger dauert — Guide", P, big=True, mid=(2, 8))
 
 # ============================================================================
 # GUIDE 2 — Rezepte & Snacks
@@ -460,17 +455,22 @@ def guide2():
         shop("Vorrat", ["Olivenöl","Walnüsse","Mandeln","Chiasamen","Passierte Tomaten","Zimt, Paprikapulver, Kreuzkümmel","Sojasauce","Senf","Salz und Pfeffer"]) +
         '</div>'))
 
+    def satz(n, t, s):
+        return ('<div class="row"><span class="n">%s</span><span class="tx">%s<br><span class="sd">%s</span></span><span></span></div>' % (n, t, s))
     P.append(page(R, 10,
         '<div style="display:grid;grid-template-columns:1fr 54mm;gap:9mm;align-items:start"><div>' +
-        kicker("Und jetzt?") + '<h1>Gutes Essen ist ein Anfang. Dranbleiben ist das Ziel.</h1>'
-        '<p class="lead">Rezepte allein ändern nichts. Sie werden stark, wenn sie in deinen Plan passen.</p></div>'
-        '<div class="photo-cut" style="height:62mm"><span class="shape"></span><img src="../img/aaron-point.jpg" alt="" style="object-position:40% 30%" /></div></div>'
-        '<div class="gap l"></div><h2>So nutzt du das Buch mit mir</h2><div class="gap s"></div>' +
+        kicker("Zum Mitnehmen") + '<h1>Gutes Essen ist ein Anfang. Dranbleiben ist das Ziel.</h1>'
+        '<p class="lead">Rezepte werden stark, wenn sie in deinen Alltag passen.</p></div>'
+        '<div class="photo-cut" style="height:62mm"><span class="shape"></span><img src="../img/aaron-call.jpg" alt="" style="object-position:50% 34%" /></div></div>'
+        '<div class="gap l"></div><h2>Vier Dinge, die bleiben</h2><div class="gap s"></div><div class="rows">' +
+        satz("1", "Wiederholen ist erlaubt.", "Drei Hauptgerichte, die du sicher kannst, tragen dich durch die Woche.") +
+        satz("2", "Eiweiß kommt zuerst auf den Teller.", "Der Rest ordnet sich drumherum.") +
+        satz("3", "Vorbereiten schlägt spontan entscheiden.", "Fünf Minuten am Sonntag ersparen dir viele Entscheidungen.") +
+        satz("4", "Tauschen statt verzichten.", "Ein kleiner Tausch pro Woche reicht für den Anfang.") +
+        '</div><div class="gap l"></div><h2>So nutzt du das Buch im Coaching</h2><div class="gap s"></div>' +
         steps([("1", "Aussuchen", "Wähle zwei Frühstücke und drei Hauptgerichte, die dir schmecken."),
-               ("2", "Fotografieren", "Halte deine Mahlzeiten in der App fest. Mit der Foto-Funktion geht das in Sekunden."),
-               ("3", "Besprechen", "Im wöchentlichen Call schauen wir, was gut läuft und was angepasst wird.")], 3) +
-        '<div class="gap l"></div>' +
-        kontakt_block("Fragen zu einem Rezept?", "Schreib mir in der App oder per WhatsApp. Wir passen Mengen und Zutaten an dein Ziel an.") +
+               ("2", "Festhalten", "Halte deine Mahlzeiten in der App fest. Mit der Foto-Funktion geht das in Sekunden."),
+               ("3", "Anpassen", "Mengen und Zutaten stimmen wir in deinem Plan auf dein Ziel ab.")], 3) +
         '<div class="gap l"></div><p class="small soft">' + HINWEIS + '</p>', "back"))
     return doc("Rezepte & Snacks — Guide", P)
 
@@ -500,7 +500,7 @@ def guide3():
         '<div class="row"><span class="n">03</span><span class="tx">Dein Alltag<br><span class="sd">Beispieltag, Irrtümer, die erste Woche</span></span><span class="pg">6</span></div>'
         '<div class="row"><span class="n">04</span><span class="tx">Beobachten statt raten<br><span class="sd">Bogen zum Ausfüllen</span></span><span class="pg">7</span></div>'
         '<div class="row"><span class="n">05</span><span class="tx">Das Arztgespräch vorbereiten<br><span class="sd">Mitbringen, Fragen, Themen</span></span><span class="pg">8</span></div>'
-        '<div class="row"><span class="n">06</span><span class="tx">Und jetzt?<br><span class="sd">Nächster Schritt</span></span><span class="pg">9</span></div>'
+        '<div class="row"><span class="n">06</span><span class="tx">Zum Mitnehmen<br><span class="sd">Die Stellschrauben im Überblick</span></span><span class="pg">9</span></div>'
         '</div><div class="gap l"></div>' + kicker("So nutzt du den Guide") +
         steps([("1", "Erst verstehen", "Lies Kapitel 1. Wer weiß, was sich verändern kann, versteht, warum die Stellschrauben wirken."),
                ("2", "Eine Sache", "Such dir aus Kapitel 2 genau eine Stellschraube aus. Nicht alle auf einmal."),
@@ -629,14 +629,20 @@ def guide3():
         '</div><div class="gap l"></div>'
         '<div class="note cut"><b>Das Gespräch geht vor dem Plan.</b> Wenn Beschwerden dich im Alltag stark einschränken, steht der Arztbesuch vor jeder Änderung an Ernährung oder Bewegung.</div>'))
 
+    def satz(n, t, s):
+        return ('<div class="row"><span class="n">%s</span><span class="tx">%s<br><span class="sd">%s</span></span><span></span></div>' % (n, t, s))
     P.append(page(R, 9,
-        chap("06", "Kapitel 6", "Und jetzt?", "Du musst nicht alles auf einmal ändern. Eine Stellschraube, vier Wochen, ein ehrlicher Blick auf das Ergebnis.") +
-        '<span class="rule"></span><h2>Dein nächster Schritt</h2><div class="gap s"></div>' +
-        steps([("1", "Aussuchen", "Entscheide dich heute für genau eine Stellschraube aus Kapitel 2."),
+        chap("06", "Kapitel 6", "Zum Mitnehmen", "Eine Stellschraube, vier Wochen, ein ehrlicher Blick auf das Ergebnis.") +
+        '<span class="rule"></span><h2>Die fünf Stellschrauben im Überblick</h2><div class="gap s"></div><div class="rows">' +
+        satz("1", "Eiweiß", "Zu jeder Hauptmahlzeit eine Eiweißquelle, etwa in Handflächengröße.") +
+        satz("2", "Kraft", "Zwei bis drei kurze Einheiten pro Woche, erst Wiederholungen steigern.") +
+        satz("3", "Schlaf", "Feste Zeiten, kühles Zimmer, abends früher vom Bildschirm weg.") +
+        satz("4", "Heißhunger", "Feste Mahlzeiten, erst Eiweiß, Stress-Snacking ersetzen statt verbieten.") +
+        satz("5", "Genussmittel", "Alkohol und Koffein beobachten und danach entscheiden.") +
+        '</div><div class="gap l"></div><h2>So gehst du vor</h2><div class="gap s"></div>' +
+        steps([("1", "Aussuchen", "Entscheide dich für genau eine Stellschraube aus Kapitel 2."),
                ("2", "Beobachten", "Fülle den Bogen aus Kapitel 4 vier Wochen lang aus."),
-               ("3", "Besprechen", "Bring ihn in unseren Call mit. Gemeinsam schauen wir, was wirkt und was wir anpassen.")], 3) +
-        '<div class="gap l"></div>' +
-        kontakt_block("Du bist damit nicht allein.", "Zwischen den Calls erreichst du mich in der App und per WhatsApp. Schreib mir, wenn etwas unklar ist, bevor du dich allein damit herumschlägst.") +
+               ("3", "Auswerten", "Schau nach vier Wochen, was sich verändert hat, und nimm den Bogen mit ins Gespräch mit deiner Ärztin oder deinem Arzt.")], 3) +
         '<div class="gap l"></div><p class="small soft">' + HINWEIS + ' Dieser Guide stellt keine Diagnose und ersetzt keine Behandlung.</p>', "back"))
     return doc("Wechseljahre — Guide", P, big=True, mid=(2, 3, 6, 8))
 
