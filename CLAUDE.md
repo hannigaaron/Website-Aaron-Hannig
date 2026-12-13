@@ -161,6 +161,25 @@ Regeln dazu:
 - Fotos liegen zusätzlich als WebP vor und werden über `<picture>` ausgeliefert;
   wer ein Foto tauscht, erzeugt das WebP neu (`convert x.jpg -quality 80 x.webp`).
 
+## Guides für Coaching-Kunden
+Unter `guides/` liegen drei Guides (A4, PDF): `wenn-es-laenger-dauert`,
+`rezepte-und-snacks`, `wechseljahre`. Texte und Rezepte stehen in
+`guides/bauen.py`, die Gestaltung in `guides/guide.css`. Neu bauen:
+`python3 guides/bauen.py`, dann bei laufendem Server `node tools/guides.js`
+(prüft jede Seite auf Überlauf und Text über Text und schreibt die PDFs).
+
+- Alle Texte sind **eigene Texte**. Fremde Guides (auch kostenlose) werden nicht
+  abgewandelt oder umformuliert übernommen: weder Wortlaut, Aufbau, Geschichten,
+  Fotos noch Kundenergebnisse. Sie dürfen als Themenanregung dienen.
+- Keine erfundenen Erfahrungen, Kundenstimmen oder Ergebnisse. Keine
+  Zahlen-Versprechen („20 Kilo“) ohne Beleg.
+- Gesundheitsthemen (Wechseljahre): keine Diagnosen, keine Behandlungsaussagen,
+  immer der Hinweis auf ärztliche Beratung. Das Wort „Training“ bleibt tabu.
+- Nährwerte in den Rezepten werden aus der Tabelle `N` in `bauen.py` berechnet
+  und als „ca.“ ausgewiesen; neue Zutaten dort eintragen.
+- Kein Anschrift-Block, keine Fußzeile; Kontakt über Telefon, E-Mail, Instagram.
+- `_headers` setzt für `/guides/*` und `/gutschein/*` `noindex`.
+
 ## Prüfwerkzeuge im Repo
 `tools/pruefen.js` ist die Pflichtprüfung (seitliches Scrollen, Text über Text,
 Fremdanfragen, Skriptfehler auf allen fünf Breiten). Einmalig `npm install` in

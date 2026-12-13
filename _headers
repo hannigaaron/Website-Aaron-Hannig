@@ -15,3 +15,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+# Guides und Gutscheine sind fuer Kunden gedacht: nicht in Suchmaschinen aufnehmen.
+/guides/*
+  X-Robots-Tag: noindex
+/gutschein/*
+  X-Robots-Tag: noindex
