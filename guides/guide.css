@@ -248,3 +248,12 @@ table.fill tr:last-child td{border-bottom:.3mm solid var(--line)}
 .page.m .gap.s{height:3.6mm}
 .page.m .gap.l{height:9mm}
 .page.m .chap .n{font-size:62pt}
+
+/* Einseiter: enger gesetzt, damit alles auf eine Seite passt */
+.page.compact .row{padding:2.3mm 0}
+.page.compact .row .sd{line-height:1.38}
+.page.compact .gap{height:4.6mm}
+.page.compact .gap.s{height:2.8mm}
+.page.compact .rule{margin:3mm 0 4mm}
+.page.compact .tile{padding:3.4mm 4mm 3.6mm}
+.page.compact .tile.deep{padding:4.6mm 6mm !important}

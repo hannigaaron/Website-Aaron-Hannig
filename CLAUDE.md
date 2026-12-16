@@ -162,8 +162,8 @@ Regeln dazu:
   wer ein Foto tauscht, erzeugt das WebP neu (`convert x.jpg -quality 80 x.webp`).
 
 ## Guides für Coaching-Kunden
-Unter `guides/` liegen drei Guides (A4, PDF): `wenn-es-laenger-dauert`,
-`rezepte-und-snacks`, `wechseljahre`. Texte und Rezepte stehen in
+Unter `guides/` liegen vier Guides (A4, PDF): `wenn-es-laenger-dauert`,
+`rezepte-und-snacks`, `wechseljahre`, `weihnachten` (eine Seite). Texte und Rezepte stehen in
 `guides/bauen.py`, die Gestaltung in `guides/guide.css`. Neu bauen:
 `python3 guides/bauen.py`, dann bei laufendem Server `node tools/guides.js`
 (prüft jede Seite auf Überlauf und Text über Text und schreibt die PDFs).

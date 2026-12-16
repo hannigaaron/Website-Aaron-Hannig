@@ -32,8 +32,9 @@ def macro(items):
 # Bausteine
 # ----------------------------------------------------------------------------
 def head(run, num):
+    nr = ('<b>%02d</b>' % num) if num else ''
     return ('<div class="head"><img src="../logo-mark.png" alt="" />'
-            '<span class="run">%s<b>%02d</b></span></div>' % (run, num))
+            '<span class="run">%s%s</span></div>' % (run, nr))
 
 def page(run, num, body, cls=""):
     return '<section class="page %s">%s<div class="body">%s</div></section>' % (cls, head(run, num), body)
@@ -646,8 +647,49 @@ def guide3():
         '<div class="gap l"></div><p class="small soft">' + HINWEIS + ' Dieser Guide stellt keine Diagnose und ersetzt keine Behandlung.</p>', "back"))
     return doc("Wechseljahre — Guide", P, big=True, mid=(2, 3, 6, 8))
 
+
+# ============================================================================
+# GUIDE 4 — Weihnachten (eine Seite)
+# ============================================================================
+def guide4():
+    R = "Weihnachts-Guide"
+    sk = macro([("skyr", 200), ("heidel", 100)])
+    qk = macro([("magerquark", 250), ("heidel", 100)])
+    body = (
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8mm">'
+        '<div>' + kicker("Weihnachten") + '<h1 style="font-size:31pt;line-height:.98">Genießen, ohne hungrig zu starten.</h1></div>'
+        '<span style="flex:none;margin-top:1mm;font-family:var(--display);font-weight:800;font-size:8.6pt;letter-spacing:.14em;text-transform:uppercase;'
+        'color:#fff;background:var(--blue-deep);padding:2.4mm 4mm;clip-path:polygon(0 0,calc(100% - 2.2mm) 0,100% 2.2mm,100% 100%,0 100%)">Frohe Weihnachten</span></div>'
+        '<p class="lead" style="margin-top:2mm">Wer mit knurrendem Magen am Tisch sitzt, entscheidet schlechter und isst schneller. '
+        'Mit einem einfachen Ablauf kommst du satt und entspannt zum Weihnachtsessen und kannst es richtig genießen.</p>'
+        '<span class="rule"></span>'
+        '<div class="rows time">'
+        '<div class="row"><span class="n">Morgens</span><span class="tx" style="font-size:11.4pt">Frühstück nach hinten schieben<br>'
+        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Etwas später, aber nicht ausfallen lassen. Am besten mit Eiweiß, etwa Rührei oder Skyr.</span></span><span></span></div>'
+        '<div class="row"><span class="n">Vormittag</span><span class="tx" style="font-size:11.4pt">Bewegung und Wasser<br>'
+        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Ein Spaziergang an der frischen Luft. Dazu genug Wasser oder Tee.</span></span><span></span></div>'
+        '<div class="row"><span class="n">Vor dem Essen</span><span class="tx" style="font-size:11.4pt">Nicht hungrig losgehen<br>'
+        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Etwa eine Stunde vorher etwas Kleines mit Eiweiß. Drei Ideen unten.</span></span><span></span></div>'
+        '<div class="row"><span class="n">Am Tisch</span><span class="tx" style="font-size:11.4pt">Langsam und bewusst<br>'
+        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Erst Eiweiß und Gemüse, dann die Beilagen. Nachschlag erst nach zehn Minuten entscheiden.</span></span><span></span></div>'
+        '<div class="row"><span class="n">Danach</span><span class="tx" style="font-size:11.4pt">Kurz bewegen, dann normal weiter<br>'
+        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Zehn Minuten spazieren. Die nächste Mahlzeit ist wieder ganz normal, ohne Strafe.</span></span><span></span></div>'
+        '</div>'
+        '<div class="gap"></div><h2>Drei Ideen für den kleinen Snack vorher</h2><div class="gap s"></div>'
+        '<div class="cols3">' +
+        tile("Shake", "Eiweißpulver mit ungesüßter Mandelmilch. Je nach Pulver rund 20 bis 25 g Eiweiß, schnell gemacht und gut zu trinken.") +
+        tile("Skyr mit Beeren", "200 g Skyr mit 100 g Beeren. Etwa %d kcal und %d g Eiweiß." % sk) +
+        tile("Quark mit Beeren", "250 g Magerquark mit 100 g Beeren, nach Wunsch mit Zimt. Etwa %d kcal und %d g Eiweiß." % qk) +
+        '</div><div class="gap"></div>'
+        '<div class="tile deep" style="padding:6mm 7mm"><span class="t">Zum Mitnehmen</span>'
+        '<h3 style="font-size:15pt;line-height:1.15;margin-top:1mm;margin-bottom:2.2mm">Ein Essen entscheidet nicht über deinen Weg. Wichtig ist, wie du danach weitermachst.</h3>'
+        '<p style="font-size:9.4pt">Nichts ist verboten. Such dir aus, was dir wirklich schmeckt, und lass den Rest stehen.</p></div>'
+        '<p class="small soft" style="margin-top:4mm">Kalorien und Eiweiß sind gerundete Richtwerte. ' + HINWEIS + '</p>')
+    return doc("Weihnachts-Guide", [page(R, None, body, "back compact")])
+
 if __name__ == "__main__":
     write("wenn-es-laenger-dauert.html", guide1())
     write("rezepte-und-snacks.html", guide2())
     write("wechseljahre.html", guide3())
+    write("weihnachten.html", guide4())
     print("ok")

@@ -10,6 +10,7 @@ const DATEIEN = {
   'wenn-es-laenger-dauert': 'Guide-Wenn-es-laenger-dauert',
   'rezepte-und-snacks': 'Guide-Rezepte-und-Snacks',
   'wechseljahre': 'Guide-Wechseljahre',
+  'weihnachten': 'Guide-Weihnachten',
 };
 
 (async () => {
