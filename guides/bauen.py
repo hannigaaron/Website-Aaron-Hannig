@@ -650,41 +650,48 @@ def guide3():
 
 # ============================================================================
 # GUIDE 4 — Weihnachten (eine Seite)
+# Ton: entspannt. Keine Fehlerlisten, keine Verbote, kein Ausgleichen danach.
 # ============================================================================
 def guide4():
     R = "Weihnachts-Guide"
     sk = macro([("skyr", 200), ("heidel", 100)])
     qk = macro([("magerquark", 250), ("heidel", 100)])
+    def zeile(n, t, s):
+        return ('<div class="row"><span class="n">%s</span><span class="tx" style="font-size:11.4pt">%s<br>'
+                '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">%s</span></span><span></span></div>' % (n, t, s))
     body = (
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8mm">'
-        '<div>' + kicker("Weihnachten") + '<h1 style="font-size:31pt;line-height:.98">Genießen, ohne hungrig zu starten.</h1></div>'
+        '<div>' + kicker("Weihnachten") + '<h1 style="font-size:31pt;line-height:.98">Weihnachten darf schmecken.</h1></div>'
         '<span style="flex:none;margin-top:1mm;font-family:var(--display);font-weight:800;font-size:8.6pt;letter-spacing:.14em;text-transform:uppercase;'
         'color:#fff;background:var(--blue-deep);padding:2.4mm 4mm;clip-path:polygon(0 0,calc(100% - 2.2mm) 0,100% 2.2mm,100% 100%,0 100%)">Frohe Weihnachten</span></div>'
-        '<p class="lead" style="margin-top:2mm">Wer mit knurrendem Magen am Tisch sitzt, entscheidet schlechter und isst schneller. '
-        'Mit einem einfachen Ablauf kommst du satt und entspannt zum Weihnachtsessen und kannst es richtig genießen.</p>'
-        '<span class="rule"></span>'
-        '<div class="rows time">'
-        '<div class="row"><span class="n">Morgens</span><span class="tx" style="font-size:11.4pt">Frühstück nach hinten schieben<br>'
-        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Etwas später, aber nicht ausfallen lassen. Am besten mit Eiweiß, etwa Rührei oder Skyr.</span></span><span></span></div>'
-        '<div class="row"><span class="n">Vormittag</span><span class="tx" style="font-size:11.4pt">Bewegung und Wasser<br>'
-        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Ein Spaziergang an der frischen Luft. Dazu genug Wasser oder Tee.</span></span><span></span></div>'
-        '<div class="row"><span class="n">Vor dem Essen</span><span class="tx" style="font-size:11.4pt">Nicht hungrig losgehen<br>'
-        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Etwa eine Stunde vorher etwas Kleines mit Eiweiß. Drei Ideen unten.</span></span><span></span></div>'
-        '<div class="row"><span class="n">Am Tisch</span><span class="tx" style="font-size:11.4pt">Langsam und bewusst<br>'
-        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Erst Eiweiß und Gemüse, dann die Beilagen. Nachschlag erst nach zehn Minuten entscheiden.</span></span><span></span></div>'
-        '<div class="row"><span class="n">Danach</span><span class="tx" style="font-size:11.4pt">Kurz bewegen, dann normal weiter<br>'
-        '<span class="sd" style="font-family:var(--sans);font-weight:400;font-size:9.2pt">Zehn Minuten spazieren. Die nächste Mahlzeit ist wieder ganz normal, ohne Strafe.</span></span><span></span></div>'
+        '<p class="lead" style="margin-top:2mm">Das sind zwei, drei Tage von 365. Sie machen nichts kaputt, und du darfst sie genießen: '
+        'mit Dessert, mit einem Glas Wein und mit einem zweiten Teller, wenn du ihn willst.</p>'
+        '<div class="gap s"></div>'
+        '<div class="cols2" style="gap:4.5mm">'
+        '<div class="tile"><span class="t">Weihnachten</span><p style="font-family:var(--display);font-weight:800;font-size:19pt;line-height:1;color:var(--blue-deep);letter-spacing:-.03em">2–3 Tage</p></div>'
+        '<div class="tile deep"><span class="t">Dein Alltag</span><p style="font-family:var(--display);font-weight:800;font-size:19pt;line-height:1;color:#fff;letter-spacing:-.03em">362 Tage</p></div>'
         '</div>'
-        '<div class="gap"></div><h2>Drei Ideen für den kleinen Snack vorher</h2><div class="gap s"></div>'
+        '<p style="margin-top:3.4mm">Entscheidend ist, was in den anderen Tagen des Jahres passiert. Und dort steht dein Alltag, weil wir gemeinsam daran arbeiten. '
+        'Deshalb musst du dir wegen der Feiertage keinen Stress machen.</p>'
+        '<div class="gap s"></div><h2 style="margin-bottom:1mm">So kannst du den Tag angehen</h2>'
+        '<p class="small" style="margin-bottom:1.6mm">Keine Regeln, nur Ideen.</p>'
+        '<div class="rows time">' +
+        zeile("Am Tag davor", "Schritte sammeln oder eine Kraft-Einheit",
+              "Auch morgens oder mittags vor dem Essen. Kein Strafprogramm, sondern Spielraum.") +
+        zeile("Morgens", "Frühstück gern etwas später", "Mit Eiweiß, zum Beispiel Rührei oder Skyr. Ausfallen lassen musst du es nicht.") +
+        zeile("Mittags", "Spaziergang mit der Familie", "Frische Luft, gute Gespräche, ein paar Schritte nebenbei.") +
+        zeile("Vor dem Essen", "Mit etwas Eiweiß ankommen", "So sitzt du entspannt am Tisch. Ideen unten.") +
+        zeile("Am Tisch", "Alles darf dabei sein", "Auch Dessert und ein, zwei Gläser Wein. Langsam essen und trinken.") +
+        '</div>'
+        '<div class="gap s"></div><h2 style="margin-bottom:2mm">Ideen für einen kleinen Snack vorher</h2>'
         '<div class="cols3">' +
-        tile("Shake", "Eiweißpulver mit ungesüßter Mandelmilch. Je nach Pulver rund 20 bis 25 g Eiweiß, schnell gemacht und gut zu trinken.") +
+        tile("Shake", "Eiweißpulver mit ungesüßter Mandelmilch. Je nach Pulver rund 20 bis 25 g Eiweiß.") +
         tile("Skyr mit Beeren", "200 g Skyr mit 100 g Beeren. Etwa %d kcal und %d g Eiweiß." % sk) +
         tile("Quark mit Beeren", "250 g Magerquark mit 100 g Beeren, nach Wunsch mit Zimt. Etwa %d kcal und %d g Eiweiß." % qk) +
-        '</div><div class="gap"></div>'
-        '<div class="tile deep" style="padding:6mm 7mm"><span class="t">Zum Mitnehmen</span>'
-        '<h3 style="font-size:15pt;line-height:1.15;margin-top:1mm;margin-bottom:2.2mm">Ein Essen entscheidet nicht über deinen Weg. Wichtig ist, wie du danach weitermachst.</h3>'
-        '<p style="font-size:9.4pt">Nichts ist verboten. Such dir aus, was dir wirklich schmeckt, und lass den Rest stehen.</p></div>'
-        '<p class="small soft" style="margin-top:4mm">Kalorien und Eiweiß sind gerundete Richtwerte. ' + HINWEIS + '</p>')
+        '</div><div class="gap s"></div>'
+        '<div class="tile deep" style="padding:4.6mm 7mm"><h3 style="font-size:15pt;line-height:1.15;margin-bottom:0">Drei Tage machen kein Jahr. Genieß sie.</h3>'
+        '</div>'
+        '<p class="small soft" style="margin-top:3mm">Kalorien und Eiweiß sind gerundete Richtwerte. ' + HINWEIS + '</p>')
     return doc("Weihnachts-Guide", [page(R, None, body, "back compact")])
 
 if __name__ == "__main__":
