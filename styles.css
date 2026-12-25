@@ -209,6 +209,9 @@ p{text-wrap:pretty}
 .rating-text strong{color:var(--ink);font-weight:600}
 .rating-wide{margin-top:2.6rem}
 
+/* Platz fuer Unterlaengen: sonst schneidet die Maske das g in Loesungen ab */
+.hero-title .line{padding-bottom:.2em;margin-bottom:-.2em}
+
 /* ---------- Sections ---------- */
 section[id],main[id]{scroll-margin-top:86px}
 .section{max-width:var(--maxw);margin:0 auto;padding:clamp(4rem,8vw,7rem) var(--gut)}
