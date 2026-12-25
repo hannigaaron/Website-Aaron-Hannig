@@ -16,7 +16,7 @@ const { start, seite, URL, BREITEN } = require('./lib');
       const r = await p.evaluate(() => {
         const sx = window.scrollX; window.scrollTo(0, window.scrollY);
         const vis = e => { const c = getComputedStyle(e); return c.visibility !== 'hidden' && +c.opacity > .05 && c.display !== 'none'; };
-        const kette = e => { for (let n = e; n && n !== document.body; n = n.parentElement) if (!vis(n)) return false; return true; };
+        const kette = e => { if (e.checkVisibility && !e.checkVisibility()) return false; /* zugeklappte details */ for (let n = e; n && n !== document.body; n = n.parentElement) if (!vis(n)) return false; return true; };
         const box = e => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].filter(q => q.width > 2 && q.height > 2); };
         const hs = [...document.querySelectorAll('h1,h2')].filter(kette);
         const ts = [...document.querySelectorAll('p,li,h3,summary,a.btn,dt,dd,blockquote,.kicker,.eyebrow')].filter(kette);

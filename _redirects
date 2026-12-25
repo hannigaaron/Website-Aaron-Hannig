@@ -6,7 +6,7 @@
 /kontakt        /#kontakt           301
 /ueber-mich     /#coach             301
 /about          /#coach             301
-/preise         /#coaching          301
+/preise         /#preis             301
 /blog           /                   301
 /blog/*         /                   301
 

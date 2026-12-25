@@ -15,16 +15,32 @@ Handy 390/430 px, iPad 768 px hoch und 1024 px quer, Desktop 1440 px.
   im Querformat durchs Raster.
 - Keine Schrift unter **12 px**.
 - **Kein Text darf sich mit anderem Text überlagern** — auch nicht kurz
-  während einer Animation. Der Zoom auf den Überschriften reserviert seinen
-  Platz vorher im Layout (`.head-box` mit Innenabstand unten), statt sich
-  über den Text darunter zu schieben. Vor dem Fertigmelden wird das mit
+  während einer Animation. Vorzeile und Überschrift stecken in `.head-box`
+  und wachsen beim Zoom von der Unterkante nach **oben** in den freien Raum;
+  das Skript misst vorher, wie viel Platz da ist. Vor dem Fertigmelden wird das mit
   `tools/pruefen.js` auf allen fünf Breiten geprüft.
-- Die Navigation bricht unter 820 px auf zwei Zeilen um; dort braucht
-  `scroll-margin-top` den größeren Wert.
+- Unter 820 px liegt die Navigation hinter einem Menüknopf (`.nav-toggle`).
+  Ohne Skript stehen die Links offen in einer zweiten Zeile.
+
+### Aufbau als Landingpage
+Es gibt **ein Ziel: das kostenlose Erstgespräch**. Reihenfolge der Abschnitte:
+Versprechen (Hero) → Beweis (Stimmen) → Problem und Lösung → Leistungen →
+Prinzip → Ablauf → Coach → Preis → FAQ → Termin.
+
+- Der Buchungsknopf heißt überall „Kostenloses Erstgespräch buchen" und ist
+  dunkelblau. Keine wechselnden Sprüche auf Knöpfen. Zweiter Weg ist immer
+  „Per WhatsApp fragen", nie mehr als diese zwei.
+- Auf dem Handy muss der Buchungsknopf auch bei 660 px Höhe (Instagram-Browser)
+  ohne Scrollen sichtbar sein.
+- Jeder Calendly-Link trägt `utm_content` mit seinem Ort (hero, stimmen, preis …).
+  Calendly zeigt bei jeder Buchung, welcher Knopf es war.
+- Laufzeit wird überall so genannt wie in den AGB: in der Regel vier Monate,
+  danach vier Wochen Frist zum Monatsende.
+- Das 50-kg-Zitat steht nie ohne den Hinweis, dass es ein Einzelergebnis ist.
 
 ### Inhalt
 - Die Startseite zeigt nur **1:1 Online Coaching**. Kein Personal Training vor Ort,
-  keine feste Programmlaufzeit.
+  keine Programmschablone.
 - Das **2X30 SYSTEM** (digitales PDF-Produkt, 49 €) hat eine eigene Seite
   `2x30.html` unter `/2x30` mit eigenen AGB `agb-2x30.html`. Auf der Startseite
   erscheint es nur als Reiter und Footer-Link. Die Seite nutzt eigene Schriften
@@ -50,14 +66,14 @@ nachgeschärft:
 |---|---|---|
 | `aaron-hero.jpg` | 4:5 | Hero — randlos bis zum rechten Bildschirmrand, linke Kante diagonal |
 | `aaron-portrait.jpg` | 4:5 | Coach — versetzt, mit blauer Fläche dahinter |
-| `aaron-gym.jpg` | 4:5 | Abschluss-CTA — als aufgehellter Hintergrund rechts, ganze Figur |
-| `aaron-call.jpg` | 6:7 | „Worauf wartest du?" — offene Arme |
+| `aaron-gym.jpg` | 4:5 | Preis — ganze Figur, randlos rechts, linke Kante diagonal |
+| `aaron-call.jpg` | 6:7 | Leistungen — in der Kachel „Fester 1:1 Live-Call“ |
+| `guide-*.webp` | A4 | Leistungen — Titelseiten der Guides; nach Änderung an einem Guide neu erzeugen |
 | `aaron-point.jpg` | 6:7 | liegt bereit; zeigt mit dem Finger, als Alternative zu `aaron-call.jpg` |
 
 `aaron-hero.jpg` und `aaron-gym.jpg` stammen aus dem Studio-Shooting im
 blauen Shirt — dort gibt es keine orange Laufbahn, die Farbkorrektur entfaellt,
-nur nachgeschaerft wird. Im Abschluss-CTA steht das Foto auf `height:100%`,
-damit der Kopf nicht oben abgeschnitten wird.
+nur nachgeschaerft wird.
 
 Jedes Foto bekommt eine andere Behandlung. Dreimal derselbe abgerundete
 Kasten neben Text sieht nach Vorlage aus. Ablauf und Ziele haben bewusst
@@ -73,7 +89,7 @@ einen Dritten und wäre ohne Einwilligung ein Datenschutzverstoß.
 
 | Bibliothek | Wofür | Geladen |
 |---|---|---|
-| GSAP + ScrollTrigger | scroll-gesteuerte Animationen, Parallaxe, Laufband | immer, lokal |
+| GSAP + ScrollTrigger | scroll-gesteuerte Animationen, Parallaxe, Stimmen-Band | immer, lokal |
 | Lenis | weiches Scrollen mit Nachlauf | immer, lokal |
 
 Dasselbe gilt für die Schriften unter `fonts/`.
@@ -152,7 +168,8 @@ und soll so bleiben.
 
 Regeln dazu:
 - Die FAQ im JSON-LD muss **wortgleich** mit der sichtbaren FAQ sein. Wer eine
-  Frage ändert, ändert beide Stellen — und `llms.txt`.
+  Frage ändert, führt danach `python3 tools/faq-abgleich.py` aus; das gleicht
+  JSON-LD und `llms.txt` ab.
 - Keine Sternebewertung (`aggregateRating`) ins JSON-LD: Die Bewertungen
   stammen von Google, nicht von dieser Seite; Google wertet das als
   Eigenlob-Markup.

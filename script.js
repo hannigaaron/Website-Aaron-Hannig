@@ -23,13 +23,6 @@
       `<svg viewBox="0 0 24 24"><path d="${STAR}"/></svg>`).join('');
   });
 
-  const WORDS = ['Routinen', 'Gewohnheiten', 'Analyse', 'Lösungen', 'Mindeststandards', 'Langfristigkeit'];
-  const track = $('#marquee-track');
-  if (track) {
-    const row = WORDS.map(w => `<span>${w}</span><i></i>`).join('');
-    track.innerHTML = row + row;
-  }
-
   /* ---------- Das Prinzip: ein Jahr, zwei Wege ----------
      Ein Schalter, eine Reihe mit zwoelf Monaten, ein Satz als Ergebnis.
      In drei Monaten kommt etwas dazwischen. Ohne Mindeststandard fallen sie
@@ -103,7 +96,7 @@
   }
 
   // Sprungmarken: Lenis übernimmt, mit Versatz für die klebende Navigation
-  const navOffset = () => (innerWidth <= 820 ? -128 : -86);
+  const navOffset = () => (innerWidth <= 820 ? -72 : -86);
   $$('a[href^="#"]').forEach(a => {
     a.addEventListener('click', (e) => {
       const id = a.getAttribute('href');
@@ -117,10 +110,27 @@
     });
   });
 
+  /* ---------- Menü auf dem Handy ---------- */
+  const toggle = $('#nav-toggle'), menu = $('#nav-links');
+  if (toggle && menu) {
+    const setMenu = (open) => {
+      menu.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü');
+    };
+    toggle.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
+    });
+    document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#nav')) setMenu(false); });
+  }
+
   /* ======================================================================
      Scroll-Fortschritt, klebende Navigation, mitlaufender Button
      ====================================================================== */
   const progress = $('#progress'), nav = $('#nav'), sticky = $('#sticky-cta'), heroEl = $('.hero');
+  const heroCta = $('.hero-cta'), termin = $('#kontakt');
   let ticking = false;
   const onScroll = () => {
     if (ticking) return;
@@ -129,7 +139,8 @@
       const max = document.documentElement.scrollHeight - innerHeight;
       progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
       nav.classList.toggle('is-stuck', scrollY > 8);
-      if (sticky && heroEl) sticky.classList.toggle('is-shown', scrollY > heroEl.offsetHeight * 0.8);
+      if (sticky && heroEl) sticky.classList.toggle('is-shown',
+        heroCta.getBoundingClientRect().bottom < 0 && termin.getBoundingClientRect().top > innerHeight * .7);
       ticking = false;
     });
   };
@@ -259,7 +270,7 @@
 
     gsap.set('.hero-title', { transformOrigin: '18% 50%' });
     gsap.set(titleLines, { y: 0, yPercent: 108, opacity: 0 });
-    gsap.set(['.eyebrow', '.hero .lead', '.hero-cta', '.hero .rating', '.stats'], { opacity: 0, y: 22 });
+    gsap.set(['.eyebrow', '.hero .lead', '.hero-cta', '.cta-note', '.hero .rating', '.stats'], { opacity: 0, y: 22 });
     gsap.set('.hero-media img', { scale: 1.22, opacity: 0, transformOrigin: '60% 30%' });
     gsap.set('.hero-wipe', { scaleY: 1 });
     gsap.set('.title-rule', { scaleX: 0 });
@@ -268,15 +279,15 @@
       intro
         .fromTo('.curtain-mark',
           { opacity: 0, scale: .86 },
-          { opacity: 1, scale: 1, duration: .85, ease: 'expo.out' }, 0)
-        .to('.curtain-skip', { opacity: 1, duration: .4 }, .25)
-        .to(['.curtain-mark', '.curtain-skip'], { opacity: 0, duration: .28, ease: 'power2.in' }, .62)
-        .to('.curtain-top', { yPercent: -104, duration: 1.05, ease: 'expo.inOut' }, .74)
-        .to('.curtain-bot', { yPercent: 104, duration: 1.05, ease: 'expo.inOut' }, .78)
-        .add(dropCurtain, 1.5);
+          { opacity: 1, scale: 1, duration: .5, ease: 'expo.out' }, 0)
+        .to('.curtain-skip', { opacity: 1, duration: .3 }, .1)
+        .to(['.curtain-mark', '.curtain-skip'], { opacity: 0, duration: .2, ease: 'power2.in' }, .4)
+        .to('.curtain-top', { yPercent: -104, duration: .8, ease: 'expo.inOut' }, .42)
+        .to('.curtain-bot', { yPercent: 104, duration: .8, ease: 'expo.inOut' }, .45)
+        .add(dropCurtain, 1.26);
     }
 
-    const t0 = curtain ? .96 : 0;
+    const t0 = curtain ? .56 : 0;
 
     intro
       .to(titleLines, { yPercent: 0, opacity: 1, duration: 1.1, stagger: .11, ease: 'expo.out' }, t0)
@@ -291,6 +302,7 @@
       .to('.eyebrow', { opacity: 1, y: 0, duration: .7 }, t0 + .55)
       .to('.hero .lead', { opacity: 1, y: 0, duration: .7 }, t0 + .7)
       .to('.hero-cta', { opacity: 1, y: 0, duration: .7 }, t0 + .82)
+      .to('.cta-note', { opacity: 1, y: 0, duration: .7 }, t0 + .88)
       .to('.hero .rating', { opacity: 1, y: 0, duration: .7,
           onStart: () => $('.hero .rating')?.classList.add('is-visible') }, t0 + .94)
       .to('.stats', { opacity: 1, y: 0, duration: .7,
@@ -365,10 +377,21 @@
     }
 
     /* ---------- Jede Abschnitts-Headline startet gross und zieht sich zusammen ----------
-       Wichtig: Der Platz, den die vergroesserte Headline braucht, wird vorher
-       im Layout reserviert (Innenabstand unten am Kasten). Dadurch kann sie
-       sich zu keinem Zeitpunkt mit dem Text darunter ueberlagern. Nach rechts
-       begrenzt die laengste Zeile, wie weit sie wachsen darf. */
+       Vorzeile und Headline stecken zusammen in einem Kasten, der von seiner
+       Unterkante aus nach OBEN waechst, in den ohnehin freien Raum ueber dem
+       Abschnitt. Der Text darunter wird nie beruehrt, und in Ruhe bleibt keine
+       Luecke stehen. Wie weit der Kasten wachsen darf, wird gemessen: nach
+       rechts bis zum Rand, nach oben bis zum naechsten Element. */
+    const boxes = $$('h2').map(h2 => {
+      const box = document.createElement('div');
+      box.className = 'head-box';
+      const vor = h2.previousElementSibling;
+      h2.parentElement.insertBefore(box, vor || h2);
+      if (vor) box.appendChild(vor);
+      box.appendChild(h2);
+      return box;
+    });
+
     const lineWidth = (el) => {
       const r = document.createRange();
       r.selectNodeContents(el);
@@ -376,41 +399,31 @@
       return rects.length ? Math.max(...rects.map(x => x.width)) : el.offsetWidth;
     };
 
-    const heads = $$('h2');
-
-    /* Jede Headline bekommt einen eigenen Kasten, in dem der Zuwachs Platz hat */
-    heads.forEach(h2 => {
-      if (h2.parentElement && h2.parentElement.classList.contains('head-box')) return;
-      const box = document.createElement('div');
-      box.className = 'head-box';
-      h2.parentElement.insertBefore(box, h2);
-      box.appendChild(h2);
-    });
+    /* Freier Raum ueber dem Kasten: bis zum vorigen Element oder zum Abschnittsanfang */
+    const roomAbove = (box) => {
+      const top = box.getBoundingClientRect().top;
+      const sec = box.closest('section');
+      let limit = sec.getBoundingClientRect().top + (sec.classList.contains('cut-top') ? innerWidth * .05 : 0);
+      for (let n = box; n && n !== sec; n = n.parentElement) {
+        for (let p = n.previousElementSibling; p; p = p.previousElementSibling) {
+          const b = p.getBoundingClientRect();
+          if (b.bottom <= top + 1 && b.height) limit = Math.max(limit, b.bottom);
+        }
+      }
+      return Math.max(0, top - limit - 12);
+    };
 
     const startOf = new Map();
-
     const measure = () => {
-      const phone = matchMedia('(max-width: 820px)').matches;
-      const wish  = phone ? 1.34 : 1.5;
-      const air   = phone ? 52 : 88;   /* so viel Luft darf unter der Headline hoechstens entstehen */
-      const view  = document.documentElement.clientWidth;
-
-      heads.forEach(h2 => {
-        const box = h2.parentElement;
-        gsap.set(h2, { scale: 1 });
-        box.style.paddingBottom = '0px';
-
-        const line = Math.max(1, lineWidth(h2));
-        const high = h2.offsetHeight || 1;
-        const par  = box.parentElement ? box.parentElement.getBoundingClientRect() : null;
-        const centred = getComputedStyle(h2).textAlign === 'center';
-        const room = centred
-          ? Math.min(par ? par.width : view, view) - 8
-          : Math.min(par ? par.right : view, view) - h2.getBoundingClientRect().left - 6;
-
-        const s = Math.max(1, Math.min(wish, room / line, 1 + air / high));
-        startOf.set(h2, s);
-        box.style.paddingBottom = Math.round(high * (s - 1)) + 'px';
+      const wish = matchMedia('(max-width: 820px)').matches ? 1.3 : 1.5;
+      const view = document.documentElement.clientWidth;
+      boxes.forEach(box => {
+        gsap.set(box, { scale: 1 });
+        const h2 = $('h2', box);
+        const left = h2.getBoundingClientRect().left;
+        startOf.set(box, Math.max(1, Math.min(wish,
+          (Math.min(view - 12, box.parentElement.getBoundingClientRect().right) - left) / Math.max(1, lineWidth(h2)),
+          1 + roomAbove(box) / (box.offsetHeight || 1))));
       });
     };
 
@@ -421,11 +434,11 @@
       document.fonts.ready.then(() => { measure(); ScrollTrigger.refresh(); });
     }
 
-    heads.forEach(h2 => {
-      gsap.fromTo(h2,
-        { scale: () => startOf.get(h2) || 1 },
+    boxes.forEach(box => {
+      gsap.fromTo(box,
+        { scale: () => startOf.get(box) || 1 },
         { scale: 1, ease: 'none', invalidateOnRefresh: true,
-          scrollTrigger: { trigger: h2, start: 'top 97%', end: 'top 50%', scrub: .5 } });
+          scrollTrigger: { trigger: box.parentElement, start: 'top 97%', end: 'top 45%', scrub: .5 } });
     });
 
     let remeasure;
@@ -461,24 +474,12 @@
       onEnter: b => gsap.from(b, { y: 22, duration: .6, stagger: .06, ease: 'power3.out' })
     });
 
-    /* ---------- Worauf wartest du: Bild und Fläche laufen gegeneinander ---------- */
-    if ($('.wait-media')) {
-      gsap.fromTo('.wait-media img', { yPercent: 7, scale: 1.04 }, {
-        yPercent: -7, ease: 'none',
-        scrollTrigger: { trigger: '.wait-media', start: 'top bottom', end: 'bottom top', scrub: true }
-      });
-    }
-
-    /* ---------- Abschluss: one day / day one kippt herein ---------- */
-    if ($('.day-one')) {
-      ScrollTrigger.create({
-        trigger: '.day-one', start: 'top 88%', once: true,
-        onEnter: () => gsap.from('.day-one > span', {
-          y: 26, rotateX: -60, opacity: 0, transformPerspective: 600,
-          duration: .8, stagger: .12, ease: 'back.out(1.6)'
-        })
-      });
-    }
+    /* ---------- one day / day one blendet nacheinander ein (ohne Versatz nach
+       unten, sonst liefe es kurz in die Headline darunter) ---------- */
+    ScrollTrigger.create({
+      trigger: '.day-one', start: 'top 88%', once: true,
+      onEnter: () => gsap.from('.day-one > span', { x: -14, opacity: 0, duration: .7, stagger: .18, ease: 'power3.out' })
+    });
 
     // Hero: Text und Bild wandern beim Scrollen unterschiedlich schnell
     gsap.to('.hero-inner', {
@@ -509,29 +510,17 @@
       scrollTrigger: { trigger: '.coach-media', start: 'top bottom', end: 'bottom top', scrub: true }
     });
 
-    // Foto im Abschluss-CTA: langsamer Zug nach oben
-    gsap.fromTo('.cta-bg img', { yPercent: 8, scale: 1.06 }, {
-      yPercent: -8, ease: 'none',
-      scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true }
+    // Foto im Preisabschnitt: langsamer Zug nach oben
+    gsap.fromTo('.price-media img', { yPercent: 0 }, {
+      yPercent: -7, ease: 'none',
+      scrollTrigger: { trigger: '.price-media', start: 'top bottom', end: 'bottom top', scrub: true }
     });
 
-    // Laufband: läuft endlos, reagiert aber auf Scrollrichtung und -tempo
-    if (track) {
-      const marquee = gsap.to(track, { xPercent: -50, repeat: -1, duration: 30, ease: 'none' });
-      let resetter;
-      ScrollTrigger.create({
-        onUpdate: (self) => {
-          const v = self.getVelocity();
-          marquee.timeScale(gsap.utils.clamp(-4, 4, v / 320 || 1));
-          gsap.to('.marquee', { skewX: gsap.utils.clamp(-4, 4, v / 900), duration: .4, overwrite: true });
-          clearTimeout(resetter);
-          resetter = setTimeout(() => {
-            marquee.timeScale(1);
-            gsap.to('.marquee', { skewX: 0, duration: .6, ease: 'power2.out' });
-          }, 140);
-        }
-      });
-    }
+    // Die drei Guide-Titel faechern sich beim Hereinscrollen auf
+    gsap.from('.b-covers img', {
+      rotation: 0, x: 0, y: 40, duration: .9, stagger: .08, ease: 'expo.out',
+      scrollTrigger: { trigger: '.b-guides', start: 'top 78%', once: true }
+    });
 
     /* ---------- Kundenstimmen laufen von rechts nach links ---------- */
     if (qTrack) {
@@ -550,7 +539,7 @@
     // Kacheln und Zitate: zusaetzliche Staffelung.
     // Wichtig: ohne opacity — die gehoert der Einblendung oben, sonst
     // starten sich beide gegenseitig neu und die Elemente flackern.
-    [['.tile', .07], ['.quote', .09], ['.perk', .08], ['.goals li', .06]].forEach(([sel, st]) => {
+    [['.quote', .09]].forEach(([sel, st]) => {
       ScrollTrigger.batch(sel, {
         start: 'top 90%', once: true,
         onEnter: b => gsap.from(b, { y: 34, scale: .985, duration: .8, stagger: st, ease: 'power3.out' })
@@ -561,12 +550,6 @@
     ScrollTrigger.batch('.stat', {
       start: 'top 92%', once: true,
       onEnter: b => gsap.from(b, { x: -18, duration: .7, stagger: .08, ease: 'power3.out' })
-    });
-
-    // Die Kette baut sich Glied für Glied auf
-    ScrollTrigger.create({
-      trigger: '#konsistenz', start: 'top 72%', once: true,
-      onEnter: () => gsap.from('.lab-link', { scaleY: .2, opacity: 0, duration: .5, stagger: .025, ease: 'back.out(2)' })
     });
 
     // Die diagonalen Schnittkanten neigen sich beim Durchscrollen leicht mit
@@ -603,7 +586,7 @@
      Fotos neigen sich leicht zur Maus — kostet nichts, wirkt raeumlich
      ====================================================================== */
   if (hasGSAP && matchMedia('(pointer: fine)').matches) {
-    $$('.hero-media img, .coach-media img, .wait-media img').forEach(el => {
+    $$('.hero-media img, .coach-media img').forEach(el => {
       el.classList.add('tilt-3d');
       const zone = el.parentElement;
       zone.addEventListener('mousemove', (e) => {
@@ -633,7 +616,7 @@
   const calBtn = $('#cal-load');
   if (calBox && calBtn) {
     const url = 'https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach'
-              + '?hide_gdpr_banner=1&hide_landing_page_details=1'
+              + '?utm_source=website&utm_content=kalender&hide_gdpr_banner=1&hide_landing_page_details=1'
               + '&background_color=ffffff&text_color=2e2e2e&primary_color=10708d'
               + '&embed_domain=' + encodeURIComponent(location.hostname)
               + '&embed_type=Inline';

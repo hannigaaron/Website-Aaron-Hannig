@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>1:1 Online Fitness- &amp; Ernährungscoaching | Personal Coach Aaron</title>
-<meta name="description" content="1:1 Online Coaching mit Aaron Hannig: wöchentlicher Live-Call, durchgehende Betreuung und ein Ernährungssystem, das im vollen Alltag hält. Kostenloses Erstgespräch." />
+<meta name="description" content="Abnehmen, Muskeln aufbauen, mehr Energie trotz vollem Kalender: 1:1 Online Coaching mit Aaron Hannig, wöchentlicher Live-Call. Kostenloses Erstgespräch." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="author" content="Aaron Hannig" />
 <meta name="theme-color" content="#ffffff" />
@@ -21,6 +21,7 @@
 <link rel="canonical" href="https://personalcoachaaron.de/" />
 <link rel="preload" href="fonts/archivo-k3kQo8UDI-1M0wlSfdnoLg.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/instrument-sans-pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin />
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="fonts/fonts.css" />
 <link rel="stylesheet" href="styles.css" />
 <link rel="icon" href="favicon.png" type="image/png" />
@@ -149,10 +150,18 @@
     },
     {
      "@type": "Question",
-     "name": "Funktioniert 1:1 Coaching wirklich komplett online?",
+     "name": "Was kostet das?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ja, wenn die Betreuung stimmt. Der feste Live-Call, die durchgehende Erreichbarkeit und die wöchentlichen Check-ins machen die Zusammenarbeit oft sogar verbindlicher — weil nichts nebenbei passiert, sondern alles einen festen Platz hat."
+      "text": "Das hängt davon ab, wie intensiv und wie lange wir zusammenarbeiten. Im kostenlosen Erstgespräch bekommst du eine klare Zahl, ohne Verkaufsdruck. Zahlen kannst du als Gesamtbetrag oder in monatlichen Raten."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie lange läuft das Coaching?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In der Regel starten wir mit vier Monaten. Danach läuft es einfach weiter, solange es dir hilft, und du kannst mit vier Wochen Frist zum Monatsende aufhören. Was für dich sinnvoll ist, besprechen wir im Erstgespräch."
      }
     },
     {
@@ -165,10 +174,26 @@
     },
     {
      "@type": "Question",
+     "name": "Muss ich meine Ernährung komplett umstellen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nein. Wir arbeiten mit dem, was du ohnehin isst, und verändern wenige Dinge — dafür so, dass sie bleiben."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Was unterscheidet 1:1 Online Coaching von einer Fitness-App oder einem fertigen Plan?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Ein Plan weiß nicht, dass deine Woche gerade kippt. Im 1:1 Coaching gibt es jede Woche einen festen Live-Call, in dem wir analysieren, was dazwischenkam, und es konkret lösen. Dazu kommen Mindeststandards für schwierige Phasen und ein Coach, der zwischen den Terminen erreichbar ist."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Funktioniert 1:1 Coaching wirklich komplett online?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja, wenn die Betreuung stimmt. Der feste Live-Call, die durchgehende Erreichbarkeit und die wöchentlichen Check-ins machen die Zusammenarbeit oft sogar verbindlicher — weil nichts nebenbei passiert, sondern alles einen festen Platz hat."
      }
     },
     {
@@ -181,34 +206,10 @@
     },
     {
      "@type": "Question",
-     "name": "Muss ich meine Ernährung komplett umstellen?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Nein. Wir arbeiten mit dem, was du ohnehin isst, und verändern wenige Dinge — dafür so, dass sie bleiben."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Wie lange läuft das Coaching?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Es gibt keine feste Laufzeit. Wie lange wir zusammenarbeiten, hängt von deinem Ziel und deinem Tempo ab — das besprechen wir im Erstgespräch offen."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "Was passiert danach?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Das ist der eigentliche Maßstab. Ziel ist, dass du irgendwann ohne mich weitermachst — mit Routinen und einem Ernährungssystem, die dann längst deine sind."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Was kostet das?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Das hängt vom Umfang ab. Im kostenlosen Erstgespräch bekommst du eine klare Zahl — ohne Verkaufsdruck."
      }
     }
    ]
@@ -222,41 +223,39 @@
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <a href="#top" class="brand" aria-label="Personal Coach Aaron — Startseite">
+  <a href="#top" class="brand" aria-label="Personal Coach Aaron, Startseite">
     <img src="logo-mark.png" alt="" class="brand-mark" width="1136" height="453" />
     <span class="brand-word-mark">Personal Coach Aaron</span>
   </a>
-  <nav class="nav-links" aria-label="Hauptnavigation">
+  <nav class="nav-links" id="nav-links" aria-label="Hauptnavigation">
+    <a href="#stimmen">Stimmen</a>
     <a href="#coaching">Coaching</a>
     <a href="#ablauf">Ablauf</a>
-    <a href="#konsistenz">Prinzip</a>
-    <a href="#stimmen">Stimmen</a>
     <a href="#coach">Coach</a>
+    <a href="#preis">Preis</a>
     <a href="#faq">FAQ</a>
     <a href="2x30.html">2×30 System</a>
   </nav>
-  <a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach" target="_blank" rel="noopener" class="btn btn-small magnetic">Erstgespräch</a>
+  <a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach?utm_source=website&amp;utm_content=kopf" target="_blank" rel="noopener" class="btn btn-small nav-cta magnetic">Erstgespräch</a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menü"><span></span><span></span></button>
 </header>
 
 <main id="main">
 
-  <!-- ===== HERO ===== -->
+  <!-- ===== HERO: was, fuer wen, naechster Schritt — alles im ersten Bild ===== -->
   <section class="hero" id="top">
     <div class="hero-inner">
-      <p class="eyebrow reveal">1:1 Online Coaching · für vielbeschäftigte Menschen</p>
+      <p class="eyebrow reveal">1:1 Online Coaching für Vielbeschäftigte</p>
       <div class="hero-title-zoom">
         <h1 class="hero-title"><span class="line"><span>Lösungen</span></span><span class="line"><span>statt</span></span><span class="line accent"><span>Ausreden.</span></span></h1>
         <span class="title-rule" aria-hidden="true"></span>
       </div>
-      <p class="lead reveal">
-        Bereit, etwas zu verändern? Sehr gut. Denn gemeinsam bauen wir etwas auf,
-        das auch in zwei Jahren noch steht — selbst in den Phasen, in denen
-        alles drunter und drüber läuft.
-      </p>
+      <p class="lead reveal">Abnehmen, Muskeln aufbauen, mehr Energie: mit Routinen, die auch in deinen vollsten Wochen halten. Und einem Coach, der jede Woche mit dir spricht.</p>
       <div class="hero-cta reveal">
-        <a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach" target="_blank" rel="noopener" class="btn btn-lg magnetic">Lass uns was verändern</a>
-        <a href="#coaching" class="btn btn-ghost btn-lg">Was du bekommst</a>
+        <a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach?utm_source=website&amp;utm_content=hero" target="_blank" rel="noopener" class="btn btn-lg magnetic">Kostenloses Erstgespräch buchen</a>
+        <a href="https://wa.me/4915739313893?text=Hi%20Aaron%2C%20ich%20interessiere%20mich%20f%C3%BCr%20dein%20Coaching%20und%20habe%20eine%20Frage%3A%20" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">Per WhatsApp fragen</a>
       </div>
+      <p class="cta-note reveal">15 bis 30 Minuten, online, ohne Verpflichtung</p>
       <a class="rating reveal" href="https://www.google.com/search?q=personal+coach+aaron&amp;si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_1HJAKaCu-7s0vxSbHilaY_stkGp_h8Fku73sNhi5wH-A8qeJwIAHu96c6RLSzbSE3kk6GQ%3D&amp;uds=AJ5uw19ot_8pmnrWc3HjfIZM6VfDwAiEqXJwW23bvq3-ImcYB1xhl8R3egVuulxiFGLac2w6RVb62G-wjXagGKRVzlVHx8exszKPNavJNcGTMdCuLgq7gHdAZgYfiK2mUj7uU4qjky-I" target="_blank" rel="noopener">
         <span class="stars" aria-hidden="true"></span>
         <span class="rating-text"><strong>5,0 von 5</strong> auf Google</span>
@@ -281,30 +280,48 @@
     </dl>
   </section>
 
-  <!-- ===== MARQUEE ===== -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marquee-track"></div>
-  </div>
+  <!-- ===== STIMMEN: Beweis direkt nach dem Versprechen ===== -->
+  <section class="section section-alt cut-top" id="stimmen">
+    <div class="section-head reveal"><p class="kicker">Kundenstimmen</p><h2 data-split>Das sagen meine Kunden</h2></div>
+    <figure class="feature reveal">
+      <blockquote><p>Heute — acht Monate später — bin ich <em>50 kg leichter</em> und lebe ein komplett anderes Leben.</p></blockquote>
+      <figcaption><span class="q-stars" aria-hidden="true"></span><span>Google Rezension. Ein einzelnes Ergebnis, jeder Weg verläuft anders.</span></figcaption>
+    </figure>
 
-  <!-- ===== ZIELE ===== -->
+    <div class="quote-rail" id="quote-rail">
+      <div class="quote-track" id="quote-track">
+        <blockquote class="quote"><p>Eigentlich waren nur ein paar Monate geplant, aber es hat so viel Spaß gemacht, dass ich unbedingt weitermachen wollte! 💪</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
+        <blockquote class="quote"><p>Aaron hat mir gezeigt, dass sich Spaß und Durchbeißen nicht ausschließen müssen.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
+        <blockquote class="quote"><p>Ich habe meine Ernährung komplett umgestellt, Fett abgenommen, Muskeln aufgebaut und bin körperlich wieder richtig fit geworden.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
+        <blockquote class="quote"><p>Alles in allem kann ich jedem nur wünschen und empfehlen, ein Kennenlerngespräch zu vereinbaren.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
+        <blockquote class="quote"><p>Aaron ist ein super Personal Trainer! Ich habe mit ihm abgenommen, neue Routinen entwickelt und fühle mich besser denn je. Ich bin ihm für alles sehr dankbar!</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
+        <blockquote class="quote"><p>Die Unterstützung war in allen Bereichen super — egal ob beim Training, bei der Ernährung oder in Sachen Motivation.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
+        <blockquote class="quote"><p>Er hat es tatsächlich geschafft, aus mir Couch-Potato einen begeisterten Krafttraining-Fan zu machen.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
+      </div>
+    </div>
+
+    <div class="row-cta reveal">
+      <a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach?utm_source=website&amp;utm_content=stimmen" target="_blank" rel="noopener" class="btn btn-lg magnetic">Kostenloses Erstgespräch buchen</a>
+      <a class="text-link" href="https://www.google.com/search?q=personal+coach+aaron&amp;si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_1HJAKaCu-7s0vxSbHilaY_stkGp_h8Fku73sNhi5wH-A8qeJwIAHu96c6RLSzbSE3kk6GQ%3D&amp;uds=AJ5uw19ot_8pmnrWc3HjfIZM6VfDwAiEqXJwW23bvq3-ImcYB1xhl8R3egVuulxiFGLac2w6RVb62G-wjXagGKRVzlVHx8exszKPNavJNcGTMdCuLgq7gHdAZgYfiK2mUj7uU4qjky-I" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen</a>
+    </div>
+  </section>
+
+  <!-- ===== PROBLEM UND LOESUNG ===== -->
   <section class="section" id="ziele">
     <div class="section-head reveal">
-      <p class="kicker">Dabei helfe ich dir</p>
-      <h2 data-split>Das hier ist das Ziel</h2>
+      <p class="kicker">Kennst du das?</p>
+      <h2 data-split>Du weißt längst, was zu tun wäre</h2>
+      <p class="sub">Was fehlt, ist kein Wissen, sondern ein System, das auch volle Wochen aushält. Genau daran arbeiten wir.</p>
     </div>
-    <div class="two-col">
-      <div class="col-sticky reveal">
-        <p class="sub">Nicht die perfekte Woche. Sondern Veränderungen, die auch dann noch stehen, wenn das Coaching längst vorbei ist.</p>
-        <a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach" target="_blank" rel="noopener" class="btn magnetic">Kostenloses Erstgespräch</a>
-      </div>
-      <ol class="goals">
-        <li class="reveal"><h3>Muskelaufbau, Fettverlust, Beweglichkeit</h3><p>Die körperlichen Ziele — erreicht über einen Weg, der sich in deine Woche einfügt statt sie zu sprengen.</p></li>
-        <li class="reveal"><h3>Wohlfühlen im eigenen Körper</h3><p>Der Punkt, den die Waage nicht misst und der am Ende am meisten zählt.</p></li>
-        <li class="reveal"><h3>Aktiverer, bewussterer Lebensstil</h3><p>Weg von Entweder-oder. Hin zu Entscheidungen, die du bewusst triffst statt sie zu erleiden.</p></li>
-        <li class="reveal"><h3>Gewohnheiten, Struktur, Ernährung</h3><p>Der eigentliche Kern der Arbeit: Systeme, die tragen, wenn die Motivation es nicht tut.</p></li>
-        <li class="reveal"><h3>Mehr Energie und Leistungsfähigkeit</h3><p>Ein klarer Kopf im Job — und abends noch genug übrig für Familie, Freunde oder das, was dir sonst wichtig ist.</p></li>
-      </ol>
-    </div>
+    <div class="turn-head" aria-hidden="true"><span>So läuft es oft</span><span>Daran arbeiten wir</span></div>
+    <ul class="turn">
+      <li class="reveal"><p class="was">Montags motiviert, donnerstags ist wieder alles wie vorher.</p><p class="wird">Ein Minimum, das auch donnerstags noch geht.</p></li>
+      <li class="reveal"><p class="was">Drei Pläne in der Schublade, keiner passt zu deiner Woche.</p><p class="wird">Ein System, das um deinen Kalender herum gebaut ist.</p></li>
+      <li class="reveal"><p class="was">Geschäftsessen, Reise, Familienfeier: und schon bist du raus.</p><p class="wird">Du weißt, was du bestellst, und bleibst trotzdem dabei.</p></li>
+      <li class="reveal"><p class="was">Nach der Arbeit ist keine Kraft mehr übrig.</p><p class="wird">Wenige, kurze Routinen statt noch einer Baustelle.</p></li>
+      <li class="reveal"><p class="was">Mit jedem Rückschlag sitzt du allein da.</p><p class="wird">Ein Coach, der nachfragt und mit dir eine Lösung findet.</p></li>
+    </ul>
+    <p class="turn-goal reveal"><b>Worum es am Ende geht:</b> Muskelaufbau, Fettverlust und Beweglichkeit, mehr Energie im Job und danach, und vor allem: dich in deinem Körper wieder wohlfühlen. Auch dann noch, wenn das Coaching längst vorbei ist.</p>
   </section>
 
   <!-- ===== LEISTUNGEN ===== -->
@@ -312,42 +329,29 @@
     <div class="section-head reveal">
       <p class="kicker">Was du bekommst</p>
       <h2 data-split>Sechs Dinge, auf die du dich verlassen kannst</h2>
-      <p class="sub">Der fehlende „perfekte“ Plan ist selten das Problem. Das eigentliche Problem ist die stressige Woche, in der auf einmal alle Vorsätze scheitern, weil alles anders kommt. Genau dafür habe ich mein System konzipiert.</p>
     </div>
-    <div class="tiles">
-      <article class="tile reveal"><span class="tile-n">01</span><h3>Fester 1:1 Live-Call</h3><p>Jede Woche ein fester Termin mit mir. Wir besprechen die vergangenen Tage, analysieren deine Herausforderungen und deine Fortschritte und legen gemeinsam die nächsten Schritte fest.</p></article>
-      <article class="tile reveal"><span class="tile-n">02</span><h3>Durchgehend erreichbar</h3><p>Zwischen den Calls bin ich ansprechbar. Spontane Geschäftsreise, Restaurantkarte, eine Frage, die nicht bis zum nächsten Termin warten soll — schreib mir, du bekommst eine Antwort.</p></article>
-      <article class="tile reveal"><span class="tile-n">03</span><h3>Dauerhaftes Ernährungssystem</h3><p>Keine Diät mit Enddatum, keine Verbotsliste. Ein System, das du verstehst und das mit Kantine, Kundenessen und Familie funktioniert.</p></article>
-      <article class="tile reveal"><span class="tile-n">04</span><h3>Routinen &amp; Gewohnheiten</h3><p>Schritt für Schritt bauen wir Gewohnheiten auf, die sich irgendwann nicht mehr nach Disziplin anfühlen, sondern einfach dazugehören.</p></article>
-      <article class="tile reveal"><span class="tile-n">05</span><h3>Analyse, Lösungen, Mindeststandards</h3><p>Wenn etwas klemmt, suchen wir die Ursache statt den Schuldigen. Und für Wochen, in denen nichts läuft, steht ein Minimum, das immer geht.</p></article>
-      <article class="tile reveal"><span class="tile-n">06</span><h3>Reflexion &amp; Check-ins</h3><p>Wöchentliches Journaling und Fragebögen halten fest, wo du stehst. So siehst du Fortschritt auch dann, wenn es sich gerade nicht danach anfühlt.</p></article>
+    <div class="bento">
+      <article class="b b-call reveal">
+        <div class="b-text"><span class="tile-n">01</span><h3>Fester 1:1 Live-Call</h3><p>Jede Woche ein fester Termin mit mir, per WhatsApp-Videoanruf oder Zoom. Wir schauen auf deine letzten Tage, lösen, was gehakt hat, und legen die nächsten Schritte fest.</p></div>
+        <picture><source type="image/webp" srcset="img/aaron-call.webp" /><img src="img/aaron-call.jpg" alt="Aaron Hannig im Gespräch" loading="lazy" width="1200" height="1400" /></picture>
+      </article>
+      <article class="b reveal"><span class="tile-n">02</span><h3>Alles in einer App</h3><ul class="ticks"><li>Chat mit mir</li><li>Essen per Foto erfassen, mit KI-Auswertung</li><li>Videos deiner Übungen, die ich analysiere</li><li>Pläne, Journaling und Check-ins</li></ul></article>
+      <article class="b reveal"><span class="tile-n">03</span><h3>Durchgehend erreichbar</h3><p>Spontane Geschäftsreise, Restaurantkarte, eine Frage, die nicht warten soll? Schreib mir, du bekommst eine Antwort.</p></article>
+      <article class="b reveal"><span class="tile-n">04</span><h3>Dauerhaftes Ernährungssystem</h3><p>Keine Diät mit Enddatum, keine Verbotsliste. Es funktioniert mit Kantine, Kundenessen und Familie.</p></article>
+      <article class="b reveal"><span class="tile-n">05</span><h3>Routinen und Mindeststandards</h3><p>Gewohnheiten, die irgendwann einfach dazugehören. Und für Wochen, in denen nichts läuft, ein Minimum, das immer geht.</p></article>
+      <article class="b b-guides reveal">
+        <div class="b-text"><span class="tile-n">06</span><h3>Meine Guides, nur für Kunden</h3><p>Rezepte und Snacks für volle Wochen, ein Leitfaden für Phasen, in denen es stockt, und ein eigener Guide für die Wechseljahre. Zum Nachschlagen und Ausfüllen.</p></div>
+        <div class="b-covers" aria-hidden="true">
+          <img src="img/guide-wechseljahre.webp" alt="" loading="lazy" width="420" height="594" />
+          <img src="img/guide-rezepte-und-snacks.webp" alt="" loading="lazy" width="420" height="594" />
+          <img src="img/guide-wenn-es-laenger-dauert.webp" alt="" loading="lazy" width="420" height="594" />
+        </div>
+      </article>
     </div>
-  </section>
-
-  <!-- ===== VORTEILE ===== -->
-  <section class="section" id="vorteile">
-    <div class="section-head reveal"><p class="kicker">Deine Vorteile</p><h2 data-split>Warum mit Coach statt allein</h2></div>
-    <div class="perks">
-      <div class="perk reveal"><h3>Persönlich &amp; individuell</h3><p>Wir bauen ein Konzept, das nicht nur zu deinem Ziel passt, sondern zu dem Alltag, den du wirklich hast.</p></div>
-      <div class="perk reveal"><h3>Zeitsparend</h3><p>Mit einem Coach an deiner Seite erreichst du dein Ziel schneller — ohne Umwege über das, was ohnehin nicht wirkt.</p></div>
-      <div class="perk reveal"><h3>Nachhaltige Ergebnisse</h3><p>Über wenige gezielte Veränderungen erreichen wir dein Ziel so, dass es auch nach dem Coaching bestehen bleibt.</p></div>
-      <div class="perk reveal"><h3>Fester Rückhalt</h3><p>Jemand, der deine Situation kennt. Druck, Rückschläge und Stress sprichst du direkt an, statt sie allein zu tragen.</p></div>
+    <div class="row-cta reveal">
+      <a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach?utm_source=website&amp;utm_content=leistungen" target="_blank" rel="noopener" class="btn btn-lg magnetic">Kostenloses Erstgespräch buchen</a>
+      <a href="https://wa.me/4915739313893?text=Hi%20Aaron%2C%20ich%20interessiere%20mich%20f%C3%BCr%20dein%20Coaching%20und%20habe%20eine%20Frage%3A%20" target="_blank" rel="noopener" class="text-link">Oder erst eine Frage per WhatsApp</a>
     </div>
-  </section>
-
-  <!-- ===== ABLAUF ===== -->
-  <section class="section section-alt cut-top" id="ablauf">
-    <div class="section-head reveal">
-      <p class="kicker">Der Weg</p>
-      <h2 data-split>Wie wir deinen Fortschritt sicherstellen</h2>
-      <p class="sub">Keine feste Laufzeit, keine Programmschablone. Fortschritt entsteht nicht zufällig, sondern weil wir ihn in jeder Phase absichern.</p>
-    </div>
-    <ol class="steps">
-      <li class="step reveal"><span class="step-n">Phase 1</span><h3>Klarheit</h3><p>Analyse statt Annahmen: Wo stehst du, wie sieht deine Woche wirklich aus, und woran ist es bisher gescheitert? Daraus entsteht eine Richtung, die zu deinem Alltag passt — nicht zu einem Idealbild.</p></li>
-      <li class="step reveal"><span class="step-n">Phase 2</span><h3>Basis</h3><p>Wenige Gewohnheiten, dafür verlässlich. Wir setzen die ersten Routinen auf, legen deine Mindeststandards fest und bringen dein Ernährungssystem in eine Form, die auch an vollen Tagen trägt.</p></li>
-      <li class="step reveal"><span class="step-n">Phase 3</span><h3>Aufbau</h3><p>Jetzt wird gesteigert. Im wöchentlichen Call analysieren wir, was der Alltag dazwischenfunkt, und lösen es konkret. Journaling und Check-ins zeigen dir schwarz auf weiß, dass sich etwas bewegt.</p></li>
-      <li class="step reveal"><span class="step-n">Phase 4</span><h3>Selbstläufer</h3><p>Die Routinen tragen sich selbst. Wir prüfen, was auch ohne Betreuung standhält, und arbeiten gezielt darauf hin, dass du irgendwann keinen Coach mehr brauchst.</p></li>
-    </ol>
   </section>
 
   <!-- ===== INTERAKTIV: KONSISTENZ ===== -->
@@ -366,40 +370,28 @@
 
       <div class="lab-year" id="lab-year"></div>
 
-      <p class="lab-line" id="lab-line" role="status" aria-live="polite"></p>
+      <p class="lab-line" id="lab-line" role="status" aria-live="polite"><b>9 von 12 Monaten</b> dran geblieben. Drei Monate sind ganz ausgefallen.</p>
 
       <p class="lab-note">Die festgelegten Mindeststandards in unserer Zusammenarbeit sorgen dafür, dass deine nach und nach aufgebauten, guten Gewohnheiten und Routinen auch in den Phasen weiter am Leben bleiben, in denen du sonst erfahrungsgemäß alles wieder über Bord geworfen hättest.</p>
     </div>
   </section>
 
-  <!-- ===== STIMMEN ===== -->
-  <section class="section" id="stimmen">
-    <div class="section-head reveal"><p class="kicker">Kundenstimmen</p><h2 data-split>Das sagen meine Kunden</h2></div>
-
-    <div class="quote-rail" id="quote-rail">
-      <div class="quote-track" id="quote-track">
-        <blockquote class="quote"><p>Heute — acht Monate später — bin ich 50 kg leichter und lebe ein komplett anderes Leben.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
-        <blockquote class="quote"><p>Eigentlich waren nur ein paar Monate geplant, aber es hat so viel Spaß gemacht, dass ich unbedingt weitermachen wollte! 💪</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
-        <blockquote class="quote"><p>Aaron hat mir gezeigt, dass sich Spaß und Durchbeißen nicht ausschließen müssen.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
-        <blockquote class="quote"><p>Ich habe meine Ernährung komplett umgestellt, Fett abgenommen, Muskeln aufgebaut und bin körperlich wieder richtig fit geworden.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
-        <blockquote class="quote"><p>Alles in allem kann ich jedem nur wünschen und empfehlen, ein Kennenlerngespräch zu vereinbaren.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
-        <blockquote class="quote"><p>Aaron ist ein super Personal Trainer! Ich habe mit ihm abgenommen, neue Routinen entwickelt und fühle mich besser denn je. Ich bin ihm für alles sehr dankbar!</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
-        <blockquote class="quote"><p>Die Unterstützung war in allen Bereichen super — egal ob beim Training, bei der Ernährung oder in Sachen Motivation.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
-        <blockquote class="quote"><p>Er hat es tatsächlich geschafft, aus mir Couch-Potato einen begeisterten Krafttraining-Fan zu machen.</p><footer><span class="q-stars" aria-hidden="true"></span></footer></blockquote>
-      </div>
+  <!-- ===== ABLAUF ===== -->
+  <section class="section section-alt cut-top" id="ablauf">
+    <div class="section-head reveal">
+      <p class="kicker">Der Weg</p>
+      <h2 data-split>Wie wir deinen Fortschritt sicherstellen</h2>
     </div>
-
-    <a class="rating rating-wide reveal" href="https://www.google.com/search?q=personal+coach+aaron&amp;si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_1HJAKaCu-7s0vxSbHilaY_stkGp_h8Fku73sNhi5wH-A8qeJwIAHu96c6RLSzbSE3kk6GQ%3D&amp;uds=AJ5uw19ot_8pmnrWc3HjfIZM6VfDwAiEqXJwW23bvq3-ImcYB1xhl8R3egVuulxiFGLac2w6RVb62G-wjXagGKRVzlVHx8exszKPNavJNcGTMdCuLgq7gHdAZgYfiK2mUj7uU4qjky-I" target="_blank" rel="noopener">
-      <span class="stars" aria-hidden="true"></span>
-      <span class="rating-text"><strong>5,0 von 5</strong> auf Google Rezensionen — alle Bewertungen ansehen</span>
-    </a>
-    <div class="quotes-cta reveal">
-      <a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach" target="_blank" rel="noopener" class="btn btn-lg magnetic">Überzeug dich selbst</a>
-    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="step-n">Phase 1</span><h3>Klarheit</h3><p>Wo stehst du, wie sieht deine Woche wirklich aus, woran ist es bisher gescheitert? Daraus entsteht eine Richtung, die zu deinem Alltag passt.</p></li>
+      <li class="step reveal"><span class="step-n">Phase 2</span><h3>Basis</h3><p>Wenige Gewohnheiten, dafür verlässlich. Wir setzen erste Routinen auf, legen deine Mindeststandards fest und bauen dein Ernährungssystem.</p></li>
+      <li class="step reveal"><span class="step-n">Phase 3</span><h3>Aufbau</h3><p>Jetzt wird gesteigert. Was der Alltag dazwischenfunkt, lösen wir im Call. Check-ins zeigen dir schwarz auf weiß, dass sich etwas bewegt.</p></li>
+      <li class="step reveal"><span class="step-n">Phase 4</span><h3>Selbstläufer</h3><p>Die Routinen tragen sich selbst. Ziel ist, dass du irgendwann keinen Coach mehr brauchst.</p></li>
+    </ol>
   </section>
 
   <!-- ===== COACH ===== -->
-  <section class="section section-alt cut-top" id="coach">
+  <section class="section" id="coach">
     <div class="split">
       <figure class="coach-media reveal">
         <span class="coach-shape" aria-hidden="true"></span>
@@ -409,13 +401,38 @@
                width="1100" height="1375" />
         </picture>
       </figure>
-      <div class="reveal">
+      <div class="coach-text reveal">
         <p class="kicker">Dein Coach</p>
         <h2>Warum ich <span class="accent">1:1</span> arbeite</h2>
+        <p>Deshalb arbeite ich heute ausschließlich 1:1 und online, mit Menschen, deren Woche ohnehin voll ist. Mein Job ist dabei weniger, dir 0815-Fitness-Tipps von der Stange vorzusetzen, als dafür zu sorgen, dass unser gemeinsam erarbeitetes System auch in der vollsten Woche trägt — und dein Fortschritt ebenso.</p>
+        <details class="more"><summary>Mein Weg dahin</summary><div>
         <p>Großgeworden in verschiedenen Mannschaftssportarten, darunter Basketball bis in die Jugend-Bundesliga. Irgendwann kam das Krafttraining und das Bewusstsein für gesunde und performanceorientierte Ernährung dazu — und ist geblieben. Aus dem einstigen Ausgleich zum Alltag wurde eine Leidenschaft, die ich heute jeden Tag an meine Coaching-Klienten weitergeben darf :)</p>
         <p>Nach dem Abitur habe ich mich in einem freiwilligen sozialen Jahr entschieden, Lehramt, u.&#8239;a. auf Sport, zu studieren. Nach den ersten Semestern wurde mir allerdings ziemlich schnell klar: Die Arbeit im 1:1-Setting gibt mir deutlich mehr als in einer großen Gruppe — denn nur so kann ich sicherstellen, dass mein Gegenüber wirklich die Unterstützung bekommt, die er braucht und die zu ihm passt.</p>
-        <p>Deshalb arbeite ich heute ausschließlich 1:1 und online, mit Menschen, deren Woche ohnehin voll ist. Mein Job ist dabei weniger, dir 0815-Fitness-Tipps von der Stange vorzusetzen, als dafür zu sorgen, dass unser gemeinsam erarbeitetes System auch in der vollsten Woche trägt — und dein Fortschritt ebenso.</p>
+        </div></details>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== PREIS ===== -->
+  <section class="section section-alt cut-top" id="preis">
+    <div class="price-grid">
+      <div class="price-text">
+        <div class="reveal"><p class="kicker">Preis</p><h2 data-split>Was dich das kostet</h2></div>
+        <p class="sub reveal">Eine Zahl, ohne dich zu kennen, wäre geraten. Im Erstgespräch schauen wir, was du wirklich brauchst, und du bekommst eine klare Zahl. Ohne Verkaufsdruck.</p>
+        <dl class="terms reveal">
+          <div><dt>Erstgespräch</dt><dd>Kostenlos und ohne Verpflichtung</dd></div>
+          <div><dt>Coaching</dt><dd>Je nach Umfang und Dauer, der Preis steht vorher fest</dd></div>
+          <div><dt>Zahlung</dt><dd>Als Gesamtbetrag oder in monatlichen Raten</dd></div>
+          <div><dt>Laufzeit</dt><dd>In der Regel vier Monate, danach mit vier Wochen Frist zum Monatsende kündbar</dd></div>
+        </dl>
+        <div class="row-cta reveal"><a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach?utm_source=website&amp;utm_content=preis" target="_blank" rel="noopener" class="btn btn-lg magnetic">Kostenloses Erstgespräch buchen</a></div>
+      </div>
+      <figure class="price-media reveal">
+        <picture>
+          <source type="image/webp" srcset="img/aaron-gym.webp" />
+          <img src="img/aaron-gym.jpg" alt="Aaron Hannig im Studio" loading="lazy" width="1100" height="1375" />
+        </picture>
+      </figure>
     </div>
   </section>
 
@@ -426,59 +443,48 @@
       <div class="faq">
         <details class="reveal"><summary>Für wen ist das Coaching gedacht?</summary><div><p>Für Menschen mit vollem Kalender, die es allein schon mehrfach probiert haben — und denen nicht Wissen fehlt, sondern Struktur und jemand, der dranbleibt.</p></div></details>
         <details class="reveal"><summary>Mein Alltag ist unberechenbar. Funktioniert das trotzdem?</summary><div><p>Genau dafür ist es gebaut. Wir planen nicht die Idealwoche, sondern deine echte — inklusive Reisen, Terminblöcken und Tagen, an denen alles kippt. Für die definieren wir Mindeststandards, damit die Kette nicht reißt.</p></div></details>
-        <details class="reveal"><summary>Funktioniert 1:1 Coaching wirklich komplett online?</summary><div><p>Ja, wenn die Betreuung stimmt. Der feste Live-Call, die durchgehende Erreichbarkeit und die wöchentlichen Check-ins machen die Zusammenarbeit oft sogar verbindlicher — weil nichts nebenbei passiert, sondern alles einen festen Platz hat.</p></div></details>
+        <details class="reveal"><summary>Was kostet das?</summary><div><p>Das hängt davon ab, wie intensiv und wie lange wir zusammenarbeiten. Im kostenlosen Erstgespräch bekommst du eine klare Zahl, ohne Verkaufsdruck. Zahlen kannst du als Gesamtbetrag oder in monatlichen Raten.</p></div></details>
+        <details class="reveal"><summary>Wie lange läuft das Coaching?</summary><div><p>In der Regel starten wir mit vier Monaten. Danach läuft es einfach weiter, solange es dir hilft, und du kannst mit vier Wochen Frist zum Monatsende aufhören. Was für dich sinnvoll ist, besprechen wir im Erstgespräch.</p></div></details>
         <details class="reveal"><summary>Wie läuft die Zusammenarbeit im Alltag ab?</summary><div><p>Größtenteils über meine Coaching-App: ein zentraler Ort für den Chat mit mir, Ernährungstracking mit KI-Fotofunktion, Videoaufnahmen zur Analyse deiner Übungsausführung, deine Pläne und die Check-ins. Die wöchentlichen Calls laufen ganz locker per WhatsApp-Videoanruf oder Zoom, und per WhatsApp bin ich zusätzlich für dich erreichbar.</p></div></details>
-        <details class="reveal"><summary>Was unterscheidet 1:1 Online Coaching von einer Fitness-App oder einem fertigen Plan?</summary><div><p>Ein Plan weiß nicht, dass deine Woche gerade kippt. Im 1:1 Coaching gibt es jede Woche einen festen Live-Call, in dem wir analysieren, was dazwischenkam, und es konkret lösen. Dazu kommen Mindeststandards für schwierige Phasen und ein Coach, der zwischen den Terminen erreichbar ist.</p></div></details>
-        <details class="reveal"><summary>Wo sitzt du, und muss ich in der Nähe wohnen?</summary><div><p>Nein. Ich sitze in Asperg bei Ludwigsburg, das Coaching läuft aber komplett online und funktioniert damit von überall aus.</p></div></details>
         <details class="reveal"><summary>Muss ich meine Ernährung komplett umstellen?</summary><div><p>Nein. Wir arbeiten mit dem, was du ohnehin isst, und verändern wenige Dinge — dafür so, dass sie bleiben.</p></div></details>
-        <details class="reveal"><summary>Wie lange läuft das Coaching?</summary><div><p>Es gibt keine feste Laufzeit. Wie lange wir zusammenarbeiten, hängt von deinem Ziel und deinem Tempo ab — das besprechen wir im Erstgespräch offen.</p></div></details>
+        <details class="reveal"><summary>Was unterscheidet 1:1 Online Coaching von einer Fitness-App oder einem fertigen Plan?</summary><div><p>Ein Plan weiß nicht, dass deine Woche gerade kippt. Im 1:1 Coaching gibt es jede Woche einen festen Live-Call, in dem wir analysieren, was dazwischenkam, und es konkret lösen. Dazu kommen Mindeststandards für schwierige Phasen und ein Coach, der zwischen den Terminen erreichbar ist.</p></div></details>
+        <details class="reveal"><summary>Funktioniert 1:1 Coaching wirklich komplett online?</summary><div><p>Ja, wenn die Betreuung stimmt. Der feste Live-Call, die durchgehende Erreichbarkeit und die wöchentlichen Check-ins machen die Zusammenarbeit oft sogar verbindlicher — weil nichts nebenbei passiert, sondern alles einen festen Platz hat.</p></div></details>
+        <details class="reveal"><summary>Wo sitzt du, und muss ich in der Nähe wohnen?</summary><div><p>Nein. Ich sitze in Asperg bei Ludwigsburg, das Coaching läuft aber komplett online und funktioniert damit von überall aus.</p></div></details>
         <details class="reveal"><summary>Was passiert danach?</summary><div><p>Das ist der eigentliche Maßstab. Ziel ist, dass du irgendwann ohne mich weitermachst — mit Routinen und einem Ernährungssystem, die dann längst deine sind.</p></div></details>
-        <details class="reveal"><summary>Was kostet das?</summary><div><p>Das hängt vom Umfang ab. Im kostenlosen Erstgespräch bekommst du eine klare Zahl — ohne Verkaufsdruck.</p></div></details>
       </div>
     </div>
   </section>
 
-  <!-- ===== WORAUF WARTEST DU ===== -->
-  <section class="section section-alt cut-top wait" id="wartest">
+  <!-- ===== TERMIN: der eine Abschluss ===== -->
+  <section class="section section-alt cut-top wait" id="kontakt">
     <div class="wait-grid has-cal">
-      <div class="wait-cal reveal">
-        <div class="cal-card">
-          <img src="logo-mark.png" alt="" class="cal-mark" width="1136" height="453" />
-          <p class="cal-kicker">Kostenloses Erstgespräch</p>
-          <p class="cal-meta">15–30 Minuten · online · ohne Verpflichtung</p>
-          <button type="button" class="btn btn-lg magnetic" id="cal-load">Kalender öffnen</button>
-          <p class="cal-note">
-            Erst mit deinem Klick wird der Kalender von Calendly geladen. Dabei
-            werden deine IP-Adresse und Browserdaten an Calendly LLC in den USA
-            übertragen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.
-          </p>
-          <p class="cal-alt"><a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach" target="_blank" rel="noopener">Lieber direkt bei Calendly öffnen</a></p>
-        </div>
-      </div>
       <div class="wait-body">
-        <p class="wait-lead reveal">Wir beide wissen, dass du längst spürst, dass es Zeit ist anzufangen.</p>
-        <h2 class="reveal" data-split>Worauf wartest du?</h2>
-        <p class="reveal">Der erste Schritt ist ein lockeres Gespräch, fünfzehn bis dreißig Minuten. Ohne Kosten, ohne Verpflichtung — nur die Frage, ob das Coaching das Richtige für dich ist.</p>
-        <p class="reveal">Und keine Sorge: Wenn es das aus meiner Sicht nicht ist, sage ich dir das offen.</p>
+        <div class="wait-title reveal">
+          <p class="day-one"><span>one day…</span><span class="or">oder</span><span class="accent">day one.</span></p>
+          <h2 data-split>Worauf wartest du?</h2>
+        </div>
+        <ol class="start">
+          <li class="reveal"><h3>Termin aussuchen</h3><p>Such dir einen Zeitpunkt, der in deine Woche passt.</p></li>
+          <li class="reveal"><h3>Kennenlernen</h3><p>15 bis 30 Minuten: wo du stehst, was du willst und woran es bisher lag.</p></li>
+          <li class="reveal"><h3>In Ruhe entscheiden</h3><p>Passt es, legen wir los. Passt es aus meiner Sicht nicht, sage ich dir das offen.</p></li>
+        </ol>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== CTA ===== -->
-  <section class="cta" id="kontakt">
-    <div class="cta-bg" aria-hidden="true">
-      <picture>
-        <source type="image/webp" srcset="img/aaron-gym.webp" />
-        <img src="img/aaron-gym.jpg" alt="" loading="lazy" width="1100" height="1375" />
-      </picture>
-    </div>
-    <div class="cta-inner">
-      <p class="day-one reveal"><span>one day…</span><span class="or">oder</span><span class="accent">day one.</span></p>
-      <h2 class="reveal" data-split>Lass uns gemeinsam durchstarten.</h2>
-      <p class="reveal">Wenn du bereit bist, deine Ziele endlich ein für alle Mal zu erreichen, trag dich für ein kostenloses Kennenlerngespräch ein. Wir schauen gemeinsam, wie ich dich am sinnvollsten unterstützen kann — ganz egal, auf welchem Level du gerade stehst.</p>
-      <div class="cta-buttons reveal">
-        <a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach" target="_blank" rel="noopener" class="btn btn-lg magnetic">Kostenlosen Termin ausmachen</a>
-        <a href="mailto:personalcoach.aaron@gmail.com?subject=1%3A1%20Online%20Coaching" class="btn btn-ghost btn-lg">E-Mail schreiben</a>
+      <div class="wait-side reveal">
+        <div class="wait-cal">
+          <div class="cal-card">
+            <img src="logo-mark.png" alt="" class="cal-mark" width="1136" height="453" />
+            <p class="cal-kicker">Kostenloses Erstgespräch</p>
+            <p class="cal-meta">15 bis 30 Minuten, online, ohne Verpflichtung</p>
+            <button type="button" class="btn btn-lg magnetic" id="cal-load">Freie Termine anzeigen</button>
+            <p class="cal-note">
+              Erst mit deinem Klick wird der Kalender von Calendly geladen. Dabei
+              werden deine IP-Adresse und Browserdaten an Calendly LLC in den USA
+              übertragen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+            </p>
+            <p class="cal-alt"><a href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach?utm_source=website&amp;utm_content=termin" target="_blank" rel="noopener">Lieber direkt bei Calendly öffnen</a></p>
+          </div>
+        </div>
+        <div class="ask"><p>Noch unsicher? Stell mir deine Frage direkt.</p><a href="https://wa.me/4915739313893?text=Hi%20Aaron%2C%20ich%20interessiere%20mich%20f%C3%BCr%20dein%20Coaching%20und%20habe%20eine%20Frage%3A%20" target="_blank" rel="noopener" class="btn btn-ghost">Per WhatsApp fragen</a></div>
       </div>
     </div>
   </section>
@@ -492,6 +498,7 @@
     </div>
     <div>
       <h4>Kontakt</h4>
+      <a href="https://wa.me/4915739313893?text=Hi%20Aaron%2C%20ich%20interessiere%20mich%20f%C3%BCr%20dein%20Coaching%20und%20habe%20eine%20Frage%3A%20" target="_blank" rel="noopener">WhatsApp</a>
       <a href="mailto:personalcoach.aaron@gmail.com">personalcoach.aaron@gmail.com</a>
       <a href="tel:+4915739313893">+49 157 39313893</a>
       <a href="https://www.instagram.com/coach.aaron.hannig/" target="_blank" rel="noopener">Instagram</a>
@@ -508,7 +515,10 @@
   <div class="footer-bottom"><small>© 2026 Aaron Hannig Personal Training</small></div>
 </footer>
 
-<a class="sticky-cta" href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach" target="_blank" rel="noopener" id="sticky-cta">Kostenloses Erstgespräch</a>
+<div class="sticky-cta" id="sticky-cta">
+  <a class="sticky-main" href="https://calendly.com/personalcoach-aaron/dein-kostenloses-erstgesprach?utm_source=website&amp;utm_content=leiste" target="_blank" rel="noopener">Kostenloses Erstgespräch</a>
+  <a class="sticky-wa" href="https://wa.me/4915739313893?text=Hi%20Aaron%2C%20ich%20interessiere%20mich%20f%C3%BCr%20dein%20Coaching%20und%20habe%20eine%20Frage%3A%20" target="_blank" rel="noopener" aria-label="Per WhatsApp fragen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8.2 8.2 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 10.5h7M8.5 13.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+</div>
 <!-- GSAP + ScrollTrigger: Scroll-gesteuerte Animationen -->
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
