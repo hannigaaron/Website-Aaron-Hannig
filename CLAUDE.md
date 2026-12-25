@@ -25,7 +25,7 @@ Handy 390/430 px, iPad 768 px hoch und 1024 px quer, Desktop 1440 px.
 ### Aufbau als Landingpage
 Es gibt **ein Ziel: das kostenlose Erstgespräch**. Reihenfolge der Abschnitte:
 Versprechen (Hero) → Beweis (Stimmen) → Problem und Lösung → Leistungen →
-Prinzip → Ablauf → Coach → Preis → FAQ → Termin.
+Prinzip → Ablauf → Coach → Preis → FAQ → Szene „day one“ → Termin.
 
 - Der Buchungsknopf heißt überall „Kostenloses Erstgespräch buchen" und ist
   dunkelblau. Keine wechselnden Sprüche auf Knöpfen. Zweiter Weg ist immer
@@ -69,7 +69,7 @@ nachgeschärft:
 | `aaron-gym.jpg` | 4:5 | Preis — ganze Figur, randlos rechts, linke Kante diagonal |
 | `aaron-call.jpg` | 6:7 | Leistungen — in der Kachel „Fester 1:1 Live-Call“ |
 | `guide-*.webp` | A4 | Leistungen — Titelseiten der Guides; nach Änderung an einem Guide neu erzeugen |
-| `aaron-point.jpg` | 6:7 | liegt bereit; zeigt mit dem Finger, als Alternative zu `aaron-call.jpg` |
+| `aaron-point.jpg` | 6:7 | Vorlage für den Freisteller `aaron-dayone.webp` in der Szene „day one“ |
 
 `aaron-hero.jpg` und `aaron-gym.jpg` stammen aus dem Studio-Shooting im
 blauen Shirt — dort gibt es keine orange Laufbahn, die Farbkorrektur entfaellt,
@@ -137,6 +137,21 @@ Ruhende Zustände gehören ins CSS, animierte ins Skript: `.title-rule` steht
 im CSS sichtbar und wird von GSAP auf 0 gesetzt, `.hero-wipe` steht im CSS
 unsichtbar und wird von GSAP eingeblendet. So bleibt ohne Skript nichts
 unsichtbar hängen.
+
+### Szene und Scroll-Effekte
+Idee von neuewache.de, Umsetzung eigen (nichts von dort übernommen):
+
+- **Szene `#day-one`** zwischen FAQ und Termin: umrandetes „one day…", dann zieht
+  eine dunkelblaue Fläche entlang der Logo-Neigung darüber und Aaron steht vor
+  „day one.". Die Bühne klebt per `position:sticky`, kein ScrollTrigger-Pin.
+  Dafür steht am `body` `overflow-x:clip`, `hidden` würde sticky abschalten.
+  Es bleibt bei **einer** solchen Szene, sonst wird der Weg zum Termin zu lang.
+- Das Logo im Auftakt zeichnet sich als SVG-Pfad selbst (`MARK` im Skript).
+- Das 50-kg-Zitat färbt sich Wort für Wort ein, die Antworten in „Kennst du das"
+  schieben sich hinter dem Pfeil hervor, die Fotos bei Leistungen und Preis öffnen
+  sich über `--open`, Knöpfe füllen sich ab der Mausposition.
+- `img/aaron-dayone.webp` ist der Freisteller von `aaron-point.jpg`, lokal
+  erzeugt mit `@imgly/background-removal-node`.
 
 ### Vor dem Livegang
 Im Repo liegen die Dateien, die eine echte Domain braucht:

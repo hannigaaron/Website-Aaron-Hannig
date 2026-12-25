@@ -247,6 +247,10 @@
       return true;
     })();
 
+    /* Die Bildmarke als Pfade, aus logo-mark.png nachgezeichnet */
+    const MARK = ['M0 453L253 102L351 156L137 453Z', 'M401 322L266 322L388 149L267 80L321 1L542 123Z',
+      'M1134 453L939 453L621 276L613 282L543 383L755 383L879 453L356 451L578 143Z'];
+
     let curtain = null;
     if (firstVisit) {
       curtain = document.createElement('div');
@@ -255,7 +259,7 @@
       curtain.innerHTML =
         '<div class="curtain-plate curtain-top"></div>' +
         '<div class="curtain-plate curtain-bot"></div>' +
-        '<img class="curtain-mark" src="logo-mark.png" alt="" width="1136" height="453" />' +
+        '<svg class="curtain-mark" viewBox="0 0 1136 453">' + MARK.map(d => `<path pathLength="1" d="${d}"/>`).join('') + '</svg>' +
         '<span class="curtain-skip">Überspringen</span>';
       document.body.appendChild(curtain);
     }
@@ -277,17 +281,16 @@
 
     if (curtain) {
       intro
-        .fromTo('.curtain-mark',
-          { opacity: 0, scale: .86 },
-          { opacity: 1, scale: 1, duration: .5, ease: 'expo.out' }, 0)
+        .to('.curtain-mark path', { strokeDashoffset: 0, duration: .72, stagger: .07, ease: 'power2.inOut' }, 0)
+        .to('.curtain-mark path', { fillOpacity: 1, duration: .3, stagger: .05, ease: 'power1.out' }, .55)
         .to('.curtain-skip', { opacity: 1, duration: .3 }, .1)
-        .to(['.curtain-mark', '.curtain-skip'], { opacity: 0, duration: .2, ease: 'power2.in' }, .4)
-        .to('.curtain-top', { yPercent: -104, duration: .8, ease: 'expo.inOut' }, .42)
-        .to('.curtain-bot', { yPercent: 104, duration: .8, ease: 'expo.inOut' }, .45)
-        .add(dropCurtain, 1.26);
+        .to(['.curtain-mark', '.curtain-skip'], { opacity: 0, duration: .2, ease: 'power2.in' }, 1)
+        .to('.curtain-top', { yPercent: -104, duration: .8, ease: 'expo.inOut' }, .98)
+        .to('.curtain-bot', { yPercent: 104, duration: .8, ease: 'expo.inOut' }, 1.01)
+        .add(dropCurtain, 1.82);
     }
 
-    const t0 = curtain ? .56 : 0;
+    const t0 = curtain ? 1.12 : 0;
 
     intro
       .to(titleLines, { yPercent: 0, opacity: 1, duration: 1.1, stagger: .11, ease: 'expo.out' }, t0)
@@ -474,11 +477,58 @@
       onEnter: b => gsap.from(b, { y: 22, duration: .6, stagger: .06, ease: 'power3.out' })
     });
 
-    /* ---------- one day / day one blendet nacheinander ein (ohne Versatz nach
-       unten, sonst liefe es kurz in die Headline darunter) ---------- */
-    ScrollTrigger.create({
-      trigger: '.day-one', start: 'top 88%', once: true,
-      onEnter: () => gsap.from('.day-one > span', { x: -14, opacity: 0, duration: .7, stagger: .18, ease: 'power3.out' })
+    /* ---------- Szene "one day … oder day one" ----------
+       Die Buehne klebt per position:sticky (kein Pin, das ruckelt auf dem
+       iPhone). Beim Scrollen zieht die blaue Flaeche hoch, die zwei Woerter
+       fahren zusammen und Aaron kommt von unten davor. */
+    if ($('.scene')) {
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: '.scene', start: 'top 35%', end: 'bottom bottom', scrub: .4 }
+      })
+        .from('.scene-a span', { yPercent: 60, opacity: 0, stagger: .05, duration: .2, ease: 'power2.out' }, 0)
+        .fromTo('.scene-wash', { '--w': '130%' }, { '--w': '0%', duration: .42, ease: 'power1.inOut' }, .28)
+        .from('.scene-or', { opacity: 0, duration: .1 }, .56)
+        .from('.scene-b span:first-child', { xPercent: -70, duration: .4, ease: 'power3.out' }, .42)
+        .from('.scene-b span:last-child', { xPercent: 70, duration: .4, ease: 'power3.out' }, .42)
+        .from('.scene-man', { yPercent: 75, scale: .86, transformOrigin: '50% 100%', duration: .42, ease: 'power3.out' }, .46)
+        .to({}, { duration: .12 });
+    }
+
+    /* ---------- Die grosse Stimme faerbt sich beim Lesen Wort fuer Wort ein ---------- */
+    const voice = $('.feature blockquote p');
+    if (voice) {
+      const words = [];
+      const walk = (node) => [...node.childNodes].forEach(n => {
+        if (n.nodeType !== 3) { walk(n); return; }
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t.trim()) { frag.append(t); return; }
+          const s = document.createElement('span');
+          s.textContent = t; words.push(s); frag.append(s);
+        });
+        n.replaceWith(frag);
+      });
+      walk(voice);
+      gsap.from(words, {
+        color: '#b4c9d1', stagger: .12, ease: 'none',
+        scrollTrigger: { trigger: voice, start: 'top 80%', end: 'bottom 52%', scrub: .4 }
+      });
+    }
+
+    /* ---------- Kennst du das: die Antwort schiebt sich hinter dem Pfeil hervor ---------- */
+    $$('.turn .wird').forEach(el => {
+      gsap.fromTo(el, { clipPath: 'inset(-10% 100% -10% 0%)' }, {
+        clipPath: 'inset(-10% 0% -10% 0%)', duration: .95, delay: .2, ease: 'power3.inOut',
+        scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+      });
+    });
+
+    /* ---------- Zwei Fotos oeffnen sich entlang ihrer Schnittkante ---------- */
+    [['.b-call picture', '.b-call img'], ['.price-media', null]].forEach(([box, img]) => {
+      const st = { trigger: box, start: 'top 92%', end: 'top 42%', scrub: .5 };
+      gsap.fromTo(box, { '--open': '55%' }, { '--open': '0%', ease: 'none', scrollTrigger: st });
+      if (img) gsap.fromTo(img, { scale: 1.28 }, { scale: 1, ease: 'none', scrollTrigger: { ...st } });
     });
 
     // Hero: Text und Bild wandern beim Scrollen unterschiedlich schnell
@@ -567,6 +617,11 @@
      Magnetische Buttons
      ====================================================================== */
   if (!reduced && matchMedia('(pointer: fine)').matches) {
+    $$('.btn').forEach(el => el.addEventListener('pointerenter', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', e.clientX - r.left + 'px');
+      el.style.setProperty('--my', e.clientY - r.top + 'px');
+    }));
     $$('.magnetic').forEach(el => {
       el.addEventListener('mousemove', (e) => {
         const r = el.getBoundingClientRect();
