@@ -32,6 +32,8 @@ Prinzip → Ablauf → Coach → Preis → FAQ → Szene „day one“ → Termi
   „Per WhatsApp fragen", nie mehr als diese zwei.
 - Auf dem Handy muss der Buchungsknopf auch bei 660 px Höhe (Instagram-Browser)
   ohne Scrollen sichtbar sein.
+- Die Leiste am unteren Rand (Handy) erscheint erst, wenn der Knopf bei den Stimmen
+  vorbei ist, und verschwindet, solange ein anderer Buchungsknopf im Bild steht.
 - Jeder Calendly-Link trägt `utm_content` mit seinem Ort (hero, stimmen, preis …).
   Calendly zeigt bei jeder Buchung, welcher Knopf es war.
 - Laufzeit wird überall so genannt wie in den AGB: in der Regel vier Monate,
@@ -66,8 +68,8 @@ nachgeschärft:
 |---|---|---|
 | `aaron-hero.jpg` | 4:5 | Hero — randlos bis zum rechten Bildschirmrand, linke Kante diagonal |
 | `aaron-portrait.jpg` | 4:5 | Coach — versetzt, mit blauer Fläche dahinter |
-| `aaron-gym.jpg` | 4:5 | Preis — ganze Figur, randlos rechts, linke Kante diagonal |
-| `aaron-call.jpg` | 6:7 | Leistungen — in der Kachel „Fester 1:1 Live-Call“ |
+| `aaron-gym.jpg` | 4:5 | Preis — nur neben dem Text (breite Schirme), linke Kante diagonal; gestapelt ausgeblendet |
+| `aaron-call.jpg` | 6:7 | liegt bereit; aus den Leistungen auf Aarons Wunsch entfernt |
 | `guide-*.webp` | A4 | Leistungen — Titelseiten der Guides; nach Änderung an einem Guide neu erzeugen |
 | `aaron-point.jpg` | 6:7 | Vorlage für den Freisteller `aaron-dayone.webp` in der Szene „day one“ |
 
@@ -148,7 +150,7 @@ Idee von neuewache.de, Umsetzung eigen (nichts von dort übernommen):
   Es bleibt bei **einer** solchen Szene, sonst wird der Weg zum Termin zu lang.
 - Das Logo im Auftakt zeichnet sich als SVG-Pfad selbst (`MARK` im Skript).
 - Das 50-kg-Zitat färbt sich Wort für Wort ein, die Antworten in „Kennst du das"
-  schieben sich hinter dem Pfeil hervor, die Fotos bei Leistungen und Preis öffnen
+  schieben sich hinter dem Pfeil hervor, das Preisfoto öffnet
   sich über `--open`, Knöpfe füllen sich ab der Mausposition.
 - `img/aaron-dayone.webp` ist der Freisteller von `aaron-point.jpg`, lokal
   erzeugt mit `@imgly/background-removal-node`.

@@ -129,8 +129,9 @@
   /* ======================================================================
      Scroll-Fortschritt, klebende Navigation, mitlaufender Button
      ====================================================================== */
-  const progress = $('#progress'), nav = $('#nav'), sticky = $('#sticky-cta'), heroEl = $('.hero');
-  const heroCta = $('.hero-cta'), termin = $('#kontakt');
+  const progress = $('#progress'), nav = $('#nav'), sticky = $('#sticky-cta');
+  const termin = $('#kontakt');
+  const ctas = $$('.row-cta .btn');
   let ticking = false;
   const onScroll = () => {
     if (ticking) return;
@@ -139,8 +140,15 @@
       const max = document.documentElement.scrollHeight - innerHeight;
       progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
       nav.classList.toggle('is-stuck', scrollY > 8);
-      if (sticky && heroEl) sticky.classList.toggle('is-shown',
-        heroCta.getBoundingClientRect().bottom < 0 && termin.getBoundingClientRect().top > innerHeight * .7);
+      /* Die Leiste kommt erst, wenn der erste Buchungsknopf nach dem Hero (Stimmen)
+         vorbei ist, und macht Platz, solange ein anderer im Bild steht. Nie zwei
+         gleiche Knoepfe uebereinander. */
+      if (sticky && ctas.length) {
+        const pos = ctas.map(b => b.getBoundingClientRect());
+        sticky.classList.toggle('is-shown', pos[0].bottom < 0
+          && !pos.some(r => r.bottom > 0 && r.top < innerHeight)
+          && termin.getBoundingClientRect().top > innerHeight * .7);
+      }
       ticking = false;
     });
   };
@@ -524,11 +532,10 @@
       });
     });
 
-    /* ---------- Zwei Fotos oeffnen sich entlang ihrer Schnittkante ---------- */
-    [['.b-call picture', '.b-call img'], ['.price-media', null]].forEach(([box, img]) => {
-      const st = { trigger: box, start: 'top 92%', end: 'top 42%', scrub: .5 };
-      gsap.fromTo(box, { '--open': '55%' }, { '--open': '0%', ease: 'none', scrollTrigger: st });
-      if (img) gsap.fromTo(img, { scale: 1.28 }, { scale: 1, ease: 'none', scrollTrigger: { ...st } });
+    /* ---------- Das Preisfoto oeffnet sich entlang seiner Schnittkante ---------- */
+    gsap.fromTo('.price-media', { '--open': '55%' }, {
+      '--open': '0%', ease: 'none',
+      scrollTrigger: { trigger: '.price-media', start: 'top 92%', end: 'top 42%', scrub: .5 }
     });
 
     // Hero: Text und Bild wandern beim Scrollen unterschiedlich schnell

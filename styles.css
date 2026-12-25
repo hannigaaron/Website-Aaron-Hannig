@@ -263,12 +263,12 @@ section[id],main[id]{scroll-margin-top:86px}
 .b{background:var(--paper);padding:1.9rem 1.7rem}
 .b h3{font-size:1.28rem;line-height:1.15;margin:.55rem 0 .6rem}
 .tile-n{font-family:var(--display);font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--blue-deep)}
-.b-call{grid-column:span 2;display:grid;grid-template-columns:1.1fr .9fr;padding:0;background:var(--blue-deep);color:#e3f4fa}
-.b-call .b-text{padding:2.2rem 0 2.2rem 2.1rem;align-self:center}
+.b-call{grid-column:span 2;position:relative;overflow:hidden;display:flex;align-items:center;padding:0;background:var(--blue-deep);color:#e3f4fa}
+.b-call .b-text{position:relative;z-index:1;padding:2.4rem 2.1rem;max-width:36rem}
 .b-call h3{color:#fff;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.02}
 .b-call .tile-n{color:var(--blue)}
-.b-call picture{display:block;position:relative;min-height:300px;overflow:hidden;clip-path:polygon(calc(18% + var(--open,0%)) 0,100% 0,100% 100%,var(--open,0%) 100%)}
-.b-call img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 42%}
+/* Bildmarke gross im Anschnitt, ganz leise */
+.b-mark{position:absolute;right:-9%;bottom:-6%;width:58%;height:auto;opacity:.16}
 .ticks{list-style:none;display:grid;gap:.5rem}
 .ticks li{position:relative;padding-left:1.3rem;line-height:1.4}
 .ticks li::before{content:"";position:absolute;left:0;top:.32em;
@@ -290,10 +290,9 @@ section[id],main[id]{scroll-margin-top:86px}
   .bento{grid-template-columns:1fr;gap:.7rem}
   .b,.b-call,.b-guides{grid-column:1/-1}
   .b{padding:1.5rem 1.35rem}
-  .b-call{grid-template-columns:1fr;padding:0}
-  .b-call .b-text{padding:1.7rem 1.35rem .4rem}
-  .b-call picture{min-height:230px;clip-path:polygon(0 calc(12% + var(--open,0%)),100% var(--open,0%),100% 100%,0 100%)}
-  .b-call img{object-position:50% 32%}
+  .b-call{padding:0}
+  .b-call .b-text{padding:1.7rem 1.35rem 2.1rem}
+  .b-mark{width:70%;right:-18%;bottom:-8%;opacity:.12}
   .b-guides{grid-template-columns:1fr;gap:0;padding-block:0}
   .b-guides .b-text{padding-block:1.5rem .3rem}
   .b-covers{height:180px}
@@ -674,9 +673,7 @@ html.lenis,html.lenis body{height:auto}
   .coach-media{max-width:210px;justify-self:start}
   .coach-shape{left:-1rem;top:1rem;right:1rem;bottom:-1rem}
   .price-grid{grid-template-columns:1fr;gap:2.4rem}
-  .price-media{min-height:0;aspect-ratio:1/.86;margin-inline:calc(-1 * var(--gut));clip-path:polygon(0 calc(7% + var(--open,0%)),100% var(--open,0%),100% 100%,0 100%);
-    margin-bottom:-3.4rem}
-  .price-media img{object-position:50% 6%}
+  .price-media{display:none} /* gestapelt fiel die Breite in Safari zusammen; Fotos gibt es dort genug */
 }
 
 /* ==========================================================================
